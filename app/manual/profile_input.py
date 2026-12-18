@@ -96,8 +96,7 @@ def _from_pdf(data: bytes, settings: Settings) -> str:
     text = "\n".join(p for p in parts if p).strip()
     if not text:
         raise ManualError(
-            "The PDF contains no readable text (maybe it is a scan). "
-            "Paste the profile text."
+            "The PDF contains no readable text (maybe it is a scan). Paste the profile text."
         )
     return text
 

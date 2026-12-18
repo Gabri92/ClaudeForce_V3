@@ -13,7 +13,7 @@ The program never writes to or calls companies, never deletes data, reads only p
 in `docs/`: `CLAUDE.md` (the contract), `RULES.md`, `DEVELOPMENT.md`, `STRUCTURE.md`,
 `CONVENTIONS.md`, `ROADMAP.md`, and the decision records in `docs/adr/`.
 
-Current version: **3.34.0**
+Current version: **3.34.1**
 
 ## State
 

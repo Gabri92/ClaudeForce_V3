@@ -98,6 +98,9 @@ class WeightsCalibrator:
         if new == weights:
             return {**result, "reason": "no_change"}
         server = self._settings.server
-        payload = {"weights": new, "source_ref": f"http://{server.host}:{server.port}/companies.html"}
+        payload = {
+            "weights": new,
+            "source_ref": f"http://{server.host}:{server.port}/companies.html",
+        }
         proposal_id = self._manual.propose(WEIGHTS_TYPE, payload)
         return {**result, "proposed": True, "proposal_id": proposal_id, "weights": new}
