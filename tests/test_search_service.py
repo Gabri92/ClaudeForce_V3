@@ -110,7 +110,7 @@ def test_a_second_find_on_the_same_search_is_refused(env: Env) -> None:
     service = env.service(FakeBackend([{"zones": [zone("A")]}, {"zones": [zone("B")]}]))
     search_id = service.start("software", "50-249")
     service.find_zones(search_id)
-    with pytest.raises(SearchError, match="già state cercate"):
+    with pytest.raises(SearchError, match="already been searched"):
         service.find_zones(search_id)
     assert len(service.zones(search_id)["zones"]) == 1
 
@@ -151,7 +151,7 @@ def test_empty_result_fails_the_search_with_a_clear_message(env: Env) -> None:
     env.complete_manual()
     service = env.service(FakeBackend([{"zones": []}]))
     search_id = service.start("software", "50-249")
-    with pytest.raises(SearchError, match="Non ho trovato zone"):
+    with pytest.raises(SearchError, match="No zones found"):
         service.find_zones(search_id)
     assert env.status(search_id) == ("failed", "no_zones")
 
@@ -169,7 +169,7 @@ def test_find_without_an_agent_is_a_503_error(env: Env) -> None:
     env.complete_manual()
     service = env.service(None)
     search_id = service.start("software", "50-249")
-    with pytest.raises(SearchError, match="chiave di Claude") as info:
+    with pytest.raises(SearchError, match="Claude key") as info:
         service.find_zones(search_id)
     assert info.value.kind == "unavailable"
     assert env.status(search_id) == ("created", "zones")
@@ -266,7 +266,7 @@ def test_zones_that_the_database_refuses_become_a_clean_search_error(env: Env) -
     search_id = service.start("software", "50-249")
     with pytest.raises(SearchError) as info:
         service.find_zones(search_id)
-    assert info.value.kind == "upstream" and "non sono valide" in str(info.value)
+    assert info.value.kind == "upstream" and "not valid" in str(info.value)
     assert env.status(search_id) == ("failed", "zones_failed")
     assert env.queries.count("zones") == 0
 
@@ -289,12 +289,12 @@ def test_find_and_select_are_refused_while_running_or_after_failure(env: Env) ->
     zone_id = service.find_zones(search_id)["zones"][0]["id"]
     env.db.set_search_status(search_id, "running", "finding_zones")
     for call in (service.find_zones, lambda i: service.select(i, [zone_id])):
-        with pytest.raises(SearchError, match="ancora in corso") as info:
+        with pytest.raises(SearchError, match="still running") as info:
             call(search_id)
         assert info.value.kind == "conflict"
     env.db.set_search_status(search_id, "failed", "zones_failed")
     for call in (service.find_zones, lambda i: service.select(i, [zone_id])):
-        with pytest.raises(SearchError, match="è fallita") as info:
+        with pytest.raises(SearchError, match="failed") as info:
             call(search_id)
         assert info.value.kind == "conflict"
     assert {z["status"] for z in service.zones(search_id)["zones"]} == {"proposed"}

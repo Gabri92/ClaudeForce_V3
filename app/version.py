@@ -1,3 +1,3 @@
-"""Program version. Raise it with every change (see REGOLE.md)."""
+"""Program version. Raise it with every change (see RULES.md)."""
 
-VERSION = "3.33.0"
+VERSION = "3.34.1"

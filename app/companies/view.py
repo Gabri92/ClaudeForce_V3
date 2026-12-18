@@ -7,8 +7,8 @@ from typing import Any
 from app.common.errors import SearchError
 from app.db.queries import VIEWS, Queries
 
-MSG_BAD_VIEW = "Elenco non valido."
-MSG_NOT_FOUND = "Azienda non trovata."
+MSG_BAD_VIEW = "Invalid list."
+MSG_NOT_FOUND = "Company not found."
 HIDDEN_FIELDS = ("domain", "name_norm", "search_id", "zone_id")  # internal, not for the page
 
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pre-commit checks: version bump when app/ changes, ruff, pytest (see REGOLE.md).
+# Pre-commit checks: version bump when app/ changes, ruff, pytest (see RULES.md).
 # Enable once per clone with: git config core.hooksPath scripts/hooks
 set -e
 cd "$(git rev-parse --show-toplevel)"
@@ -14,7 +14,7 @@ fi
 
 staged=$(git diff --cached --name-only --diff-filter=ACMR)
 if echo "$staged" | grep -q '^app/' && ! echo "$staged" | grep -qx 'app/version.py'; then
-    echo "pre-commit: app/ changed but app/version.py is not part of the commit (see REGOLE.md)." >&2
+    echo "pre-commit: app/ changed but app/version.py is not part of the commit (see RULES.md)." >&2
     exit 1
 fi
 

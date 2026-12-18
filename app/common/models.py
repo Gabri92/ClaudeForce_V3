@@ -1,4 +1,4 @@
-"""Data formats shared by modules and agents (see docs/CONVENZIONI.md).
+"""Data formats shared by modules and agents (see docs/CONVENTIONS.md).
 
 Agent outputs are validated against these models: anything out of schema is an error.
 """

@@ -70,7 +70,7 @@ def test_pdf_text_is_extracted_with_user_ref(settings, db) -> None:
 def test_pdf_over_the_size_limit_is_refused(settings, db) -> None:
     reader = _reader(settings, db, FakeWeb())
     big = b"%PDF-" + b"0" * settings.profile.max_pdf_bytes
-    with pytest.raises(ManualError, match="troppo grande"):
+    with pytest.raises(ManualError, match="too big"):
         extract_profile_text(ProfileSource("pdf", big), reader, settings)
 
 
@@ -82,11 +82,11 @@ def test_pdf_reads_only_the_page_limit(settings, db) -> None:
     assert f"PageNumber{settings.profile.max_pdf_pages}" not in out.text
 
 
-def test_pdf_without_text_or_broken_is_refused_in_italian(settings, db) -> None:
+def test_pdf_without_text_or_broken_is_refused_in_english(settings, db) -> None:
     reader = _reader(settings, db, FakeWeb())
-    with pytest.raises(ManualError, match="non contiene testo"):
+    with pytest.raises(ManualError, match="contains no readable text"):
         extract_profile_text(ProfileSource("pdf", make_pdf([""])), reader, settings)
-    with pytest.raises(ManualError, match="non è un PDF"):
+    with pytest.raises(ManualError, match="not a readable PDF"):
         extract_profile_text(ProfileSource("pdf", b"not a pdf at all"), reader, settings)
 
 
@@ -95,7 +95,7 @@ def test_text_is_stripped_and_cut(settings, db) -> None:
     long = "  " + "a" * (settings.profile.max_input_chars + 50) + "  "
     out = extract_profile_text(ProfileSource("text", long), reader, settings)
     assert len(out.text) == settings.profile.max_input_chars and out.ref == "user"
-    with pytest.raises(ManualError, match="vuoto"):
+    with pytest.raises(ManualError, match="empty"):
         extract_profile_text(ProfileSource("text", "   "), reader, settings)
 
 

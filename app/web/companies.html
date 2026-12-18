@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Companies - ClaudeForce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Companies</h1>
+    <nav aria-label="Main"><a href="manual.html">Manual</a><a href="zones.html">Zones</a><a href="search.html">Search</a><a href="companies.html" aria-current="page">Companies</a><a href="metrics.html">Metrics</a></nav>
+  </header>
+  <main class="split">
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section id="evaluate-box" hidden>
+      <h2>Evaluation</h2>
+      <p id="evaluate-status" aria-live="polite"></p>
+      <button id="evaluate-go" type="button">Evaluate the companies still to evaluate</button>
+      <button id="evaluate-stop" type="button">Stop</button>
+    </section>
+
+    <section id="list-box">
+      <div id="tabs" class="tabs" role="group" aria-label="Lists"></div>
+      <button id="reload-go" type="button">Refresh</button>
+      <p id="list-note" class="hint" role="status" hidden></p>
+      <ul id="companies"></ul>
+    </section>
+
+    <section id="card-box" hidden>
+      <h2 id="card-title"></h2>
+      <p id="card-status"></p>
+      <p id="card-place"></p>
+      <p id="card-website"></p>
+      <h3>Evaluation</h3>
+      <p id="card-score"></p>
+      <p id="card-rationale"></p>
+      <ul id="card-criteria"></ul>
+      <p id="card-meta" class="hint"></p>
+      <h3>Contacts</h3>
+      <ul id="card-contacts"></ul>
+      <h3>Sources</h3>
+      <ul id="card-sources"></ul>
+      <h3>Actions</h3>
+      <p class="hint">The program never writes to or calls companies: here you note what you did yourself.</p>
+      <div id="card-actions"></div>
+      <h3>Feedback</h3>
+      <p class="hint">Your opinion of the company: it is used to review the criteria weights.</p>
+      <label for="feedback-reason">Reason (optional)</label>
+      <input id="feedback-reason" type="text" maxlength="500">
+      <button id="feedback-fit" type="button">Fit</button>
+      <button id="feedback-not-fit" type="button">Not a fit</button>
+      <ul id="card-feedback"></ul>
+      <h3>History</h3>
+      <ul id="card-history"></ul>
+    </section>
+  </main>
+  <script src="companies.js"></script>
+</body>
+</html>

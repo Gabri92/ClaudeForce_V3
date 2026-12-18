@@ -1,27 +1,30 @@
-# ADR 0002 — Overture Maps letto con pyarrow, fuori dal Fetcher
+# ADR 0002 — Overture Maps read with pyarrow, outside the Fetcher
 
-> **Superato dalla v3 (15/12/2026).** Riguardava una fonte della v2 (Nominatim, Overpass, Overture, Common Crawl, OpenStreetMap) che la v3 non usa: il codice è stato tolto. Resta come storia della decisione.
+> **Superseded by v3 (2026-12-15).** It concerned a v2 source (Nominatim, Overpass, Overture, Common Crawl, OpenStreetMap) that v3 does not use: the code was removed. It remains as the history of the decision.
 
-**Data**: 13/12/2026 · **Stato**: deciso in autonomia durante la fase 2 (punto «Da decidere durante lo
-sviluppo» di STRUTTURA.md); da rivedere se l'utente non è d'accordo.
+**Date**: 2026-12-13 · **Status**: decided on my own during phase 2 (point «To decide during
+development» of STRUCTURE.md); to be reviewed if the user disagrees.
 
-## Contesto
-Overture Maps non ha un'API HTTP: i dati sono file parquet pubblici (cartella locale o bucket S3
-anonimo). Il Fetcher legge solo pagine di testo, una alla volta, e applica `robots.txt`, pensato per
-i siti. CONVENZIONI.md dice che le fonti non aprono connessioni proprie.
+## Context
+Overture Maps has no HTTP API: the data are public parquet files (a local folder or an anonymous
+S3 bucket). The Fetcher reads only text pages, one at a time, and applies `robots.txt`, which is
+meant for websites. CONVENTIONS.md says that the sources do not open connections of their own.
 
-## Decisione
-`researcher/sources/overture.py` legge i parquet con `pyarrow.dataset`, con filtri che il motore
-spinge sui file (riquadro della cella e categorie NACE→Overture): si scaricano solo le righe
-della cella, mai il dataset intero. È l'**unico** modulo che importa `pyarrow` (test
-`test_only_the_overture_module_imports_pyarrow`). La fonte è spenta finché `[research.overture]
-dataset` in `config.toml` è vuoto: serve il nome della release corrente (docs.overturemaps.org).
-Il lettore è sostituibile (`PlacesReader`): i test usano file parquet locali, senza rete.
+## Decision
+`researcher/sources/overture.py` reads the parquet files with `pyarrow.dataset`, with filters that
+the engine pushes down to the files (the bounding box of the cell and the NACE→Overture
+categories): only the rows of the cell are downloaded, never the whole dataset. It is the **only**
+module that imports `pyarrow` (test `test_only_the_overture_module_imports_pyarrow`). The source
+is off as long as `[research.overture] dataset` in `config.toml` is empty: the name of the current
+release is needed (docs.overturemaps.org). The reader is replaceable (`PlacesReader`): the tests
+use local parquet files, without network.
 
-## Conseguenze
-- Non si tratta di scraping: sono dati aperti pubblicati per essere scaricati; il vincolo 1 non è
-  toccato. Nessun segreto, nessun costo.
-- Questo è l'unico accesso al web che non passa dal Fetcher; il Fetcher resta l'unico client HTTP.
-- Overture sta passando da `categories` a `taxonomy`: se la release scelta non ha più `categories`,
-  la lettura fallisce con un errore di fonte registrato e si aggiorna `reference/nace_sources.json`.
-- Cartella locale: chi vuole lavorare offline può scaricare una release e indicarne la cartella.
+## Consequences
+- It is not scraping: it is open data published to be downloaded; constraint 1 is not touched. No
+  secret, no cost.
+- This is the only access to the web that does not go through the Fetcher; the Fetcher remains
+  the only HTTP client.
+- Overture is moving from `categories` to `taxonomy`: if the chosen release no longer has
+  `categories`, reading fails with a recorded source error and `reference/nace_sources.json` is
+  updated.
+- Local folder: whoever wants to work offline can download a release and point to its folder.

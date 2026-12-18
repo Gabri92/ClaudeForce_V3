@@ -1,58 +1,58 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manuale - ClaudeForce</title>
+  <title>Manual - ClaudeForce</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Manuale</h1>
-    <nav aria-label="Principale"><a href="manual.html" aria-current="page">Manuale</a><a href="zones.html">Zone</a><a href="ricerca.html">Ricerca</a><a href="aziende.html">Aziende</a><a href="metriche.html">Metriche</a></nav>
+    <h1>Manual</h1>
+    <nav aria-label="Main"><a href="manual.html" aria-current="page">Manual</a><a href="zones.html">Zones</a><a href="search.html">Search</a><a href="companies.html">Companies</a><a href="metrics.html">Metrics</a></nav>
   </header>
   <main>
     <div id="error" class="error" role="alert" hidden></div>
 
     <section id="empty" hidden>
-      <p>Il Manuale non esiste ancora.</p>
-      <button id="create" type="button">Crea il Manuale</button>
+      <p>The Manual does not exist yet.</p>
+      <button id="create" type="button">Create the Manual</button>
     </section>
 
     <section id="profile-box" hidden>
-      <h2>Profilo</h2>
-      <p>Carica il PDF del tuo profilo, oppure indica un indirizzo web (non LinkedIn), oppure incolla un testo.</p>
+      <h2>Profile</h2>
+      <p>Upload the PDF of your profile, or give a web address (not LinkedIn), or paste some text.</p>
       <label>PDF <input id="profile-file" type="file" accept="application/pdf"></label>
-      <label>Indirizzo web <input id="profile-url" type="url"></label>
-      <label>Testo <textarea id="profile-text" rows="5"></textarea></label>
-      <button id="profile-go" type="button">Crea il Manuale con AI</button>
+      <label>Web address <input id="profile-url" type="url"></label>
+      <label>Text <textarea id="profile-text" rows="5"></textarea></label>
+      <button id="profile-go" type="button">Create the Manual with AI</button>
     </section>
 
     <section id="status-box" hidden>
-      <h2>Campi obbligatori</h2>
-      <p id="status-ok" hidden>✓ Tutti i campi obbligatori sono compilati.</p>
+      <h2>Required fields</h2>
+      <p id="status-ok" hidden>✓ All required fields are filled in.</p>
       <ul id="missing"></ul>
     </section>
 
     <section id="question-box" hidden>
-      <h2>Domanda</h2>
+      <h2>Question</h2>
       <p id="question-text"></p>
       <textarea id="answer-text" rows="3"></textarea>
-      <button id="answer-go" type="button">Rispondi</button>
+      <button id="answer-go" type="button">Answer</button>
     </section>
 
     <section id="proposals-box" hidden>
-      <h2>Proposte da confermare</h2>
+      <h2>Proposals to confirm</h2>
       <div id="proposals"></div>
     </section>
 
     <section id="sections-box" hidden>
-      <h2>Sezioni</h2>
+      <h2>Sections</h2>
       <div id="sections"></div>
     </section>
 
     <section id="versions-box" hidden>
-      <h2>Cronologia</h2>
+      <h2>History</h2>
       <ul id="versions"></ul>
       <pre id="version-view" hidden></pre>
     </section>

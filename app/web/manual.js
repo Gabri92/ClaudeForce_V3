@@ -4,15 +4,15 @@
 
 const API = "/api";
 const SECTION_LABELS = {
-  profile: "Profilo",
-  offer: "Offerta",
-  ideal_client: "Cliente ideale",
-  zones: "Zone",
-  known_sources: "Fonti note",
-  criteria: "Criteri e pesi",
-  need_signals: "Segnali di bisogno",
-  rules: "Regole (fisse)",
-  decisions: "Decisioni",
+  profile: "Profile",
+  offer: "Offer",
+  ideal_client: "Ideal client",
+  zones: "Zones",
+  known_sources: "Known sources",
+  criteria: "Criteria and weights",
+  need_signals: "Need signals",
+  rules: "Rules (fixed)",
+  decisions: "Decisions",
 };
 const FIXED_SECTION = "rules";
 
@@ -38,7 +38,7 @@ function showError(message) {
 }
 
 function errorText(data) {
-  return data && typeof data.detail === "string" ? data.detail : "Errore inatteso del server.";
+  return data && typeof data.detail === "string" ? data.detail : "Unexpected server error.";
 }
 
 async function api(method, path, body) {
@@ -112,7 +112,7 @@ function renderSections(manual) {
   for (const [name, section] of Object.entries(manual.sections)) {
     const wrap = el("div", undefined, "section-block");
     wrap.append(el("h3", SECTION_LABELS[name] || name));
-    wrap.append(el("p", section.text || "(testo vuoto)"));
+    wrap.append(el("p", section.text || "(empty text)"));
     if (name !== FIXED_SECTION) wrap.append(textEditor(name, section.text));
     for (const [field, value] of Object.entries(section.fields)) {
       wrap.append(fieldRow(name, field, value, section.unverified.includes(field)));
@@ -123,11 +123,11 @@ function renderSections(manual) {
 
 function textEditor(section, current) {
   const holder = el("div");
-  holder.append(button("Modifica testo", () => {
+  holder.append(button("Edit text", () => {
     const area = el("textarea");
     area.rows = 4;
     area.value = current || "";
-    const save = button("Salva testo", () =>
+    const save = button("Save text", () =>
       act(() => api("PUT", `/manual/sections/${section}/text`, { text: area.value })));
     holder.replaceChildren(area, save);
   }));
@@ -138,13 +138,13 @@ function fieldRow(section, field, value, unverified) {
   const row = el("div", undefined, "field");
   const shown = typeof value === "string" ? value : JSON.stringify(value);
   row.append(el("strong", field + ": "), el("span", shown));
-  if (unverified) row.append(el("span", " (non verificato)", "unverified"));
+  if (unverified) row.append(el("span", " (unverified)", "unverified"));
   if (section === FIXED_SECTION) return row;
-  row.append(" ", button("Modifica", () => {
+  row.append(" ", button("Edit", () => {
     const area = el("textarea");
     area.rows = 3;
     area.value = shown;
-    const save = button("Salva", () => act(() => saveField(section, field, value, area.value)));
+    const save = button("Save", () => act(() => saveField(section, field, value, area.value)));
     row.replaceChildren(el("strong", field + ": "), area, save);
   }));
   return row;
@@ -157,7 +157,7 @@ async function saveField(section, field, original, typed) {
     try {
       value = JSON.parse(typed);
     } catch (_) {
-      throw new Error("Il valore deve essere in formato JSON, ad esempio [\"Python\"].");
+      throw new Error("The value must be in JSON format, for example [\"Python\"].");
     }
   }
   await api("PUT", "/manual/fields", { path: `${section}.${field}`, value });
@@ -170,9 +170,9 @@ async function loadVersions(exists) {
   if (!exists) return;
   const versions = await api("GET", "/manual/versions");
   for (const version of versions) {
-    const label = `Versione ${version.version} - ${version.created_by} - ${version.created_at}`;
+    const label = `Version ${version.version} - ${version.created_by} - ${version.created_at}`;
     const item = el("li", label);
-    item.append(" ", button("Vedi", () => showVersion(version.version)));
+    item.append(" ", button("View", () => showVersion(version.version)));
     list.append(item);
   }
 }
@@ -198,9 +198,9 @@ async function loadProposals(exists) {
   for (const proposal of proposals) {
     const item = el("div", undefined, "field");
     item.append(el("strong", proposal.type), el("pre", JSON.stringify(proposal.payload, null, 2)));
-    item.append(button("Conferma", () =>
+    item.append(button("Confirm", () =>
       act(() => api("POST", `/proposals/${proposal.id}/confirm`))));
-    item.append(" ", button("Rimanda", () =>
+    item.append(" ", button("Reject", () =>
       act(() => api("POST", `/proposals/${proposal.id}/reject`))));
     box.append(item);
   }
@@ -210,7 +210,7 @@ async function readPdfAsBase64(file) {
   const url = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("Il file non si legge."));
+    reader.onerror = () => reject(new Error("The file cannot be read."));
     reader.readAsDataURL(file);
   });
   return url.slice(url.indexOf(",") + 1);
@@ -224,7 +224,7 @@ async function createWithAi() {
   if (file) body = { kind: "pdf", data: await readPdfAsBase64(file) };
   else if (url) body = { kind: "url", data: url };
   else if (text) body = { kind: "text", data: text };
-  else throw new Error("Carica un PDF, indica un indirizzo web o incolla un testo.");
+  else throw new Error("Upload a PDF, give a web address or paste some text.");
   await api("POST", "/manual/profile", body);
 }
 
@@ -239,10 +239,10 @@ $("create").addEventListener("click", () => act(() => api("POST", "/manual")));
 $("profile-go").addEventListener("click", async (event) => {
   const go = event.currentTarget;
   go.disabled = true;
-  go.textContent = "Attendere...";
+  go.textContent = "Please wait...";
   await act(createWithAi);
   go.disabled = false;
-  go.textContent = "Crea il Manuale con AI";
+  go.textContent = "Create the Manual with AI";
 });
 
 $("answer-go").addEventListener("click", () => act(answerQuestion));

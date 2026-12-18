@@ -16,9 +16,9 @@ from app.common.settings import Settings
 from app.db.queries import Queries
 from app.manual.service import ManualService
 
-MSG_NO_MANUAL = "Il Manuale non esiste ancora: crealo prima."
-MSG_NO_WEIGHTS = "Il Manuale non ha pesi dei criteri da calibrare."
-MSG_PENDING = "C'è già una proposta di pesi in attesa: confermala o rifiutala dalla pagina Manuale."
+MSG_NO_MANUAL = "The Manual does not exist yet: create it first."
+MSG_NO_WEIGHTS = "The Manual has no criteria weights to calibrate."
+MSG_PENDING = "A weights proposal is already pending: confirm or reject it on the Manual page."
 WEIGHTS_TYPE = "weights"
 
 
@@ -98,6 +98,9 @@ class WeightsCalibrator:
         if new == weights:
             return {**result, "reason": "no_change"}
         server = self._settings.server
-        payload = {"weights": new, "source_ref": f"http://{server.host}:{server.port}/aziende.html"}
+        payload = {
+            "weights": new,
+            "source_ref": f"http://{server.host}:{server.port}/companies.html",
+        }
         proposal_id = self._manual.propose(WEIGHTS_TYPE, payload)
         return {**result, "proposed": True, "proposal_id": proposal_id, "weights": new}

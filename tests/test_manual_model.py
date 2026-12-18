@@ -42,7 +42,7 @@ def empty_manual(template: Template) -> Manual:
 def test_template_has_nine_sections_and_required_fields_in_order(template: Template) -> None:
     assert list(template.sections) == SECTIONS
     assert [f.path for f in template.required()] == REQUIRED
-    assert template.date == "15/12/2026"
+    assert template.date == "2026-12-15"
     assert all(f.question for f in template.required())
 
 

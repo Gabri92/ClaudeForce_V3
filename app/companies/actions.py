@@ -10,8 +10,8 @@ from app.common.errors import SearchError
 from app.common.models import Outcome, Verdict
 from app.db.manager import DatabaseManager, StatusConflict
 
-MSG_NOT_FOUND = "Azienda non trovata."
-MSG_CONFLICT = "Questa azione non è possibile nello stato attuale dell'azienda."
+MSG_NOT_FOUND = "Company not found."
+MSG_CONFLICT = "This action is not possible in the company's current status."
 
 
 class CompanyActions:

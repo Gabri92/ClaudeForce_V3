@@ -8,7 +8,7 @@ from app.common.errors import MSG_NO_AGENT, SearchError
 from app.db.queries import Queries
 from app.jobs.runner import SearchRunner
 
-MSG_COMMAND_FAILED = "Non sono riuscito a eseguire il comando. Riprova."
+MSG_COMMAND_FAILED = "The command could not be run. Try again."
 
 
 class BacklogService:

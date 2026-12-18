@@ -80,7 +80,7 @@ def test_fill_from_text_makes_one_version_with_sources_and_dates(env: Env) -> No
     assert manual.sections["offer"].fields["services"] == ["API development"]
     source = manual.sections["profile"].sources[-1]
     assert source.ref == "user" and source.on == "2026-12-15"
-    # No evidence: stored, but marked "non verificato".
+    # No evidence: stored, but marked "unverified".
     assert manual.sections["profile"].unverified == ["summary"]
 
 
@@ -106,9 +106,9 @@ def test_answer_not_understood_creates_no_version(env: Env) -> None:
         [{"value": None, "understood": False}, {"value": "wrong type", "understood": True}]
     )
     agent = env.agent(backend)
-    with pytest.raises(ManualError, match="Non ho capito"):
+    with pytest.raises(ManualError, match="did not understand"):
         agent.answer("profile.skills", "boh")
-    with pytest.raises(ManualError, match="Non ho capito"):  # a string where a list is needed
+    with pytest.raises(ManualError, match="did not understand"):  # a string where a list is needed
         agent.answer("profile.skills", "python")
     assert env.versions() == before
 
@@ -119,9 +119,9 @@ def test_answer_needs_a_missing_required_field_and_a_short_text(env: Env) -> Non
     agent = env.agent(backend)
     with pytest.raises(ManualError):
         agent.answer("profile.summary", "not required")
-    with pytest.raises(ManualError, match="troppo lunga"):
+    with pytest.raises(ManualError, match="too long"):
         agent.answer("profile.skills", "x" * (env.settings.profile.max_answer_chars + 1))
-    with pytest.raises(ManualError, match="vuota"):
+    with pytest.raises(ManualError, match="empty"):
         agent.answer("profile.skills", "  ")
     assert backend.calls == []
 

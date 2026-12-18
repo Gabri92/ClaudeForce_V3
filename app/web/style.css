@@ -1,4 +1,4 @@
-/* ClaudeForce: stile unico per tutte le pagine. Solo CSS, nessuna dipendenza. */
+/* ClaudeForce: one shared style for all pages. CSS only, no dependencies. */
 :root {
   --bg: #f4f5f8;
   --surface: #ffffff;
@@ -55,7 +55,7 @@ body {
 
 a { color: var(--accent); text-underline-offset: 2px; }
 
-/* Barra in alto: marchio, navigazione, titolo della pagina */
+/* Top bar: brand, navigation, page title */
 header {
   display: flex;
   flex-wrap: wrap;
@@ -84,7 +84,7 @@ nav a {
 nav a:hover { background: var(--accent-soft); color: var(--text); }
 nav a[aria-current="page"] { background: var(--accent); color: var(--accent-text); }
 
-/* Il contenuto sta nella finestra: più colonne, ognuna scorre per conto suo */
+/* The content fits in the window: several columns, each scrolling on its own */
 main {
   flex: 1;
   min-height: 0;
@@ -102,7 +102,7 @@ main > .error { grid-column: 1 / -1; }
 main > button { justify-self: start; }
 main > section { margin: 8px 0; min-width: 0; }
 
-/* Aziende: elenco a sinistra, scheda a destra, ognuno con il suo scroll */
+/* Companies: list on the left, card on the right, each with its own scroll */
 main.split {
   grid-template-columns: minmax(320px, 2fr) 3fr;
   grid-template-rows: auto 1fr;
@@ -195,13 +195,13 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   font-weight: 600;
 }
 
-/* Elenchi come righe */
+/* Lists as rows */
 ul { padding: 0; margin: 8px 0; list-style: none; }
 li { padding: 8px 0; border-top: 1px solid var(--line); }
 li:first-child { border-top: 0; }
 li button { margin: 0 8px 0 0; }
 
-/* Elenco aziende: ogni riga è una scheda cliccabile */
+/* Company list: each row is a clickable card */
 #companies li {
   padding: 10px 12px;
   margin: 6px 0;

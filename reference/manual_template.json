@@ -1,18 +1,18 @@
 {
-  "source": "Lavagna di progetto, pagina 3 «Template del Manuale»; ADR 0005",
-  "date": "15/12/2026",
+  "source": "Project whiteboard (private), page 3 «Manual template»; ADR 0005",
+  "date": "2026-12-15",
   "limits": {"text_chars": 2000, "url_chars": 2000, "value_chars": 4000, "items": 200},
   "fields": [
     {"path": "profile.skills", "type": "list[str]", "required": true,
-     "question": "Quali sono le tue competenze principali?"},
+     "question": "What are your main skills?"},
     {"path": "offer.services", "type": "list[str]", "required": true,
-     "question": "Quali servizi offri ai clienti?"},
+     "question": "Which services do you offer to clients?"},
     {"path": "ideal_client.sectors", "type": "list[str]", "required": true,
-     "question": "In quali settori si trovano i tuoi clienti ideali?"},
+     "question": "In which sectors are your ideal clients?"},
     {"path": "ideal_client.size", "type": "str", "required": true,
-     "question": "Di che taglia sono le aziende che vuoi raggiungere (ad esempio 50-249 addetti)?"},
+     "question": "What size are the companies you want to reach (for example 50-249 employees)?"},
     {"path": "zones.countries", "type": "list[str]", "required": true,
-     "question": "In quali paesi vuoi cercare clienti? Indica i codici ISO (ad esempio NL, DE)."},
+     "question": "In which countries do you want to look for clients? Give the ISO codes (for example NL, DE)."},
     {"path": "profile.summary", "type": "str", "required": false, "question": ""},
     {"path": "offer.rates", "type": "str", "required": false, "question": ""},
     {"path": "ideal_client.avoid", "type": "list[str]", "required": false, "question": ""},
@@ -36,23 +36,23 @@
         "weights": {"sector": 20, "size": 15, "technical_fit": 30, "need_signals": 20,
                     "remote": 15}
       },
-      "sources": [{"ref": "default", "on": "2026-12-15", "note": "Pesi predefiniti"}],
+      "sources": [{"ref": "default", "on": "2026-12-15", "note": "Default weights"}],
       "unverified": []
     },
     "need_signals": {
       "text": "",
       "fields": {
         "items": [
-          "L'azienda cerca sviluppatori software",
-          "L'azienda ha lanciato o sta per lanciare un nuovo prodotto",
-          "Il sito web è datato"
+          "The company is hiring software developers",
+          "The company has launched or is about to launch a new product",
+          "The website looks dated"
         ]
       },
-      "sources": [{"ref": "default", "on": "2026-12-15", "note": "Segnali predefiniti"}],
+      "sources": [{"ref": "default", "on": "2026-12-15", "note": "Default signals"}],
       "unverified": []
     },
     "rules": {
-      "text": "Non inventare nulla. Un dato mancante si scrive «non verificato». Ogni affermazione ha una fonte e una data. Si salvano solo contatti pubblici delle aziende. LinkedIn non si legge mai.",
+      "text": "Invent nothing. A missing fact is written «unverified». Every statement has a source and a date. Only public company contacts are saved. LinkedIn is never read.",
       "fields": {},
       "sources": [],
       "unverified": []

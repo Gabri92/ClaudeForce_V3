@@ -11,8 +11,8 @@ from app.common.errors import ConfigError, SearchError
 from app.common.settings import ROOT
 
 TAXONOMY_FILE = ROOT / "reference" / "taxonomy.toml"
-MSG_BAD_SECTOR = "Settore non valido: scegli uno dei settori proposti."
-MSG_BAD_SIZE = "Taglia non valida: scegli una o più fasce proposte."
+MSG_BAD_SECTOR = "Invalid sector: choose one of the proposed sectors."
+MSG_BAD_SIZE = "Invalid size: choose one or more of the proposed bands."
 _BAND = re.compile(r"^(\d+)(?:-(\d+)|(\+))$")
 
 

@@ -418,7 +418,7 @@ def test_two_searches_at_once_are_refused_and_the_second_runs_later(env: Env) ->
     first.on_call = hold
     first.runner.begin(first.search_id)
     assert entered.wait(10)
-    with pytest.raises(SearchError, match="già una ricerca") as busy:
+    with pytest.raises(SearchError, match="already running") as busy:
         first.runner.begin(second_id)
     assert busy.value.kind == "conflict"
     with pytest.raises(SearchError):

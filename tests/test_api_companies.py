@@ -1,4 +1,4 @@
-"""Company routes: the lists of the Aziende page and the card of a company."""
+"""Company routes: the lists of the Companies page and the card of a company."""
 
 from pathlib import Path
 
@@ -142,7 +142,7 @@ def test_an_item_has_what_the_list_shows(client, data) -> None:
 
 def test_an_unknown_list_is_refused(client, data) -> None:
     response = client.get("/api/companies", params={"view": "everything"})
-    assert response.status_code == 422 and response.json()["detail"] == "Elenco non valido."
+    assert response.status_code == 422 and response.json()["detail"] == "Invalid list."
 
 
 def test_the_card_has_evaluation_contacts_and_sources(client, data, services) -> None:
@@ -165,11 +165,11 @@ def test_the_card_has_evaluation_contacts_and_sources(client, data, services) ->
 def test_the_card_shows_the_latest_evaluation(client, data, services) -> None:
     company_id = data.ids["Mid One"]
     services.db.add_evaluation(
-        company_id, data.search_id, evaluation(80, Band.HIGH, "Più recente.")
+        company_id, data.search_id, evaluation(80, Band.HIGH, "More recent.")
     )
     assert (
         client.get(f"/api/companies/{company_id}").json()["evaluation"]["rationale"]
-        == "Più recente."
+        == "More recent."
     )
     assert "Mid One" in names(client.get("/api/companies", params={"view": "high"}).json())
     assert services.queries.count("evaluations") == 8  # the older one is kept (history)
@@ -179,7 +179,7 @@ def test_a_company_without_evaluation_has_a_null_one_and_a_missing_one_is_404(cl
     body = client.get(f"/api/companies/{data.ids['Unknown One']}").json()
     assert body["evaluation"] is None
     missing = client.get("/api/companies/9999")
-    assert missing.status_code == 404 and missing.json()["detail"] == "Azienda non trovata."
+    assert missing.status_code == 404 and missing.json()["detail"] == "Company not found."
 
 
 def test_text_from_a_site_is_returned_as_data_never_interpreted(client, data) -> None:

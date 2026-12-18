@@ -56,7 +56,7 @@ def test_missing_file_is_a_config_error(tmp_path) -> None:
 
 def test_check_sector() -> None:
     taxonomy = Taxonomy.load(TAXONOMY_FILE)
-    assert taxonomy.check_sector("Cybersicurezza") == "Cybersicurezza"
+    assert taxonomy.check_sector("Cybersecurity") == "Cybersecurity"
     for bad in ("cybersicurezza", "", "Altro"):
         with pytest.raises(SearchError) as error:
             taxonomy.check_sector(bad)

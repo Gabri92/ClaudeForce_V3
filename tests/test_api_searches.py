@@ -18,7 +18,7 @@ from tests.test_api_manual import dashboard_client, make_services
 from tests.test_search_service import COMPLETE, TABLES, zone
 
 KEY = "sk-test-secret-987654"
-BODY = {"sector": "Software e sviluppo software", "sizes": ["51-200"]}
+BODY = {"sector": "Software Development", "sizes": ["51-200"]}
 
 
 @pytest.fixture
@@ -84,7 +84,7 @@ def test_flow_create_find_list_select(tmp_path, settings) -> None:
     assert all(after[t] >= before[t] for t in TABLES)
     again = client.post(f"/api/searches/{sid}/zones/find")
     assert again.status_code == 409
-    assert again.json()["detail"] == "Le zone di questa ricerca sono già state cercate."
+    assert again.json()["detail"] == "The zones of this search have already been searched."
 
 
 def test_selection_rejects_empty_unknown_and_too_many(tmp_path, settings) -> None:
@@ -103,7 +103,7 @@ def test_no_key_means_503_on_find(tmp_path, settings) -> None:
     complete(services)
     sid = client.post("/api/searches", json=BODY).json()["id"]
     response = client.post(f"/api/searches/{sid}/zones/find")
-    assert response.status_code == 503 and "chiave di Claude" in response.json()["detail"]
+    assert response.status_code == 503 and "Claude key" in response.json()["detail"]
 
 
 def test_unknown_search_is_404(tmp_path, settings) -> None:
@@ -178,14 +178,14 @@ def test_taxonomy_is_readable_without_the_header(tmp_path, settings) -> None:
     client, services = build(tmp_path, settings, None)
     plain = TestClient(create_app(services), base_url="http://127.0.0.1")
     body = plain.get("/api/taxonomy").json()
-    assert "Software e sviluppo software" in body["sectors"]
+    assert "Software Development" in body["sectors"]
     assert body["size_bands"][0] == "1-10" and body["size_bands"][-1] == "10001+"
 
 
 def test_search_is_saved_with_canonical_sizes(tmp_path, settings) -> None:
     client, services = build(tmp_path, settings, None)
     complete(services)
-    body = {"sector": "Cybersicurezza", "sizes": ["201-500", "51-200", "51-200"]}
+    body = {"sector": "Cybersecurity", "sizes": ["201-500", "51-200", "51-200"]}
     sid = client.post("/api/searches", json=body).json()["id"]
     assert services.queries.search(sid)["size"] == "51-200, 201-500"
 
@@ -193,9 +193,9 @@ def test_search_is_saved_with_canonical_sizes(tmp_path, settings) -> None:
 @pytest.mark.parametrize(
     ("body", "message"),
     [
-        ({"sector": "inventato", "sizes": ["51-200"]}, "Settore non valido"),
-        ({"sector": "Cybersicurezza", "sizes": ["inventata"]}, "Taglia non valida"),
-        ({"sector": "Cybersicurezza", "sizes": ["51-200", "x"]}, "Taglia non valida"),
+        ({"sector": "inventato", "sizes": ["51-200"]}, "Invalid sector"),
+        ({"sector": "Cybersecurity", "sizes": ["inventata"]}, "Invalid size"),
+        ({"sector": "Cybersecurity", "sizes": ["51-200", "x"]}, "Invalid size"),
     ],
 )
 def test_unknown_options_are_422_and_never_echoed(tmp_path, settings, body, message) -> None:
@@ -212,8 +212,8 @@ def test_empty_or_old_style_body_is_422(tmp_path, settings) -> None:
     client, services = build(tmp_path, settings, None)
     complete(services)
     for body in (
-        {"sector": "Cybersicurezza", "sizes": []},
-        {"sector": "Cybersicurezza", "size": "51-200"},
+        {"sector": "Cybersecurity", "sizes": []},
+        {"sector": "Cybersecurity", "size": "51-200"},
     ):
         assert client.post("/api/searches", json=body).status_code == 422
     assert services.queries.count("searches") == 0
@@ -229,7 +229,7 @@ def test_bad_taxonomy_file_fails_only_its_routes(tmp_path, settings, monkeypatch
     complete(services)
     for response in (client.get("/api/taxonomy"), client.post("/api/searches", json=BODY)):
         assert response.status_code == 503
-        assert response.json() == {"detail": "Configurazione mancante."}
+        assert response.json() == {"detail": "Missing configuration."}
         assert "secret-dir" not in response.text
     assert client.get("/api/manual").status_code != 503
     assert services.queries.count("searches") == 0
@@ -239,5 +239,5 @@ def test_too_many_or_too_long_sizes_are_422(tmp_path, settings) -> None:
     client, services = build(tmp_path, settings, None)
     complete(services)
     for sizes in (["51-200"] * 17, ["x" * 21]):
-        body = {"sector": "Cybersicurezza", "sizes": sizes}
+        body = {"sector": "Cybersecurity", "sizes": sizes}
         assert client.post("/api/searches", json=body).status_code == 422

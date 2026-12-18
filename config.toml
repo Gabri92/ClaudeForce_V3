@@ -40,7 +40,7 @@ data_close = "EXTERNAL_DATA>>>"
 
 [llm.pricing.claude-haiku-5-5]
 # Dollars per million tokens. Placeholder values taken from the v2 configuration (read on
-# 13/12/2026): check them on the Anthropic pricing page before relying on the recorded cost.
+# 2026-12-13): check them on the Anthropic pricing page before relying on the recorded cost.
 input_per_mtok = 0.10
 output_per_mtok = 0.50
 

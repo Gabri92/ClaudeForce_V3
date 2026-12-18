@@ -26,7 +26,7 @@ def env(db: DatabaseManager, queries: Queries) -> Iterator[Env]:
 def answer(**values: int) -> dict[str, Any]:
     return {
         "criteria": [{"name": n, "value": v} for n, v in values.items()],
-        "rationale": "Il sito non è stato letto: non verificato.",
+        "rationale": "The site was not read: unverified.",
     }
 
 

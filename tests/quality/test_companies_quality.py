@@ -1,7 +1,7 @@
 """Quality set of the Companies agent: known companies appear, forbidden hosts never survive.
 
 Runs with the fake backend and recorded answers: no network, no key. A real measure with
-Claude is done only on request or at the end of a phase (docs/SVILUPPO.md).
+Claude is done only on request or at the end of a phase (docs/DEVELOPMENT.md).
 """
 
 import json
