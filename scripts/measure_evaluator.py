@@ -1,6 +1,6 @@
 """Measure the Evaluator agent on the quality set with REAL Claude (it costs money).
 
-Run it only on request or at the end of a phase (docs/SVILUPPO.md):
+Run it only on request or at the end of a phase (docs/DEVELOPMENT.md):
     .venv\\Scripts\\python.exe scripts/measure_evaluator.py
 It needs the Claude key in .env. Nothing is saved in the project database: it uses a temporary
 one. It prints, for each case, the expected band and score range against the real answer, and

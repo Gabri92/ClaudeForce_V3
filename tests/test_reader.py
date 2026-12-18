@@ -184,7 +184,7 @@ def test_errors_and_limits_do_not_raise(settings, db: DatabaseManager) -> None:
 
 
 def test_only_the_reader_imports_httpx() -> None:
-    """Only the Reader is a web client (STRUTTURA.md rule 4)."""
+    """Only the Reader is a web client (STRUCTURE.md rule 4)."""
     pattern = re.compile(r"^\s*(import|from)\s+httpx\b", re.MULTILINE)
     offenders = [
         str(p)

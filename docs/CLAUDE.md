@@ -1,209 +1,227 @@
-# Il contratto v3 — Ricerca clienti con agente web
+# The v3 contract — Client search with a web agent
 
-**Approvato il 15/12/2026.** Lavori sul ramo `v3`. Questa versione cambia
-direzione rispetto alla v2: un agente LLM con ricerca web trova i poli europei per settore e taglia,
-l'utente sceglie le zone, un agente cerca le aziende su siti di settore e locali, un agente valuta
-il sito di ogni azienda contro il **Manuale**. Questo contratto sostituisce il contratto v2 (ramo `v2`)
-per tutto ciò che qui cambia un vincolo.
+**Approved on 2026-12-15.** Work happens on the `v3` branch. This version changes direction from
+v2: an LLM agent with web search finds the European hubs for a sector and company size, the user
+chooses the zones, an agent looks for companies on sector and local sites, and an agent evaluates
+each company's website against the **Manual**. This contract replaces the v2 contract (branch
+`v2`) for everything where it changes a constraint.
 
-## Gerarchia dei documenti
-Le regole scendono su tre livelli:
-1. **Lavagna di progetto** («ClaudeForce — ricerca clienti con agente web», documento privato dell'autore, non incluso nel repository):
-   qui si progetta e si decide (flusso e architettura, UX/UI, template del Manuale, workflow di sviluppo).
-2. **Questo contratto** (`docs/CLAUDE.md`): obiettivo, vincoli, test. È la fonte di verità: **se
-   lavagna e contratto non coincidono vale il contratto**, e la lavagna si aggiorna.
-3. **Documenti di dettaglio** in `docs/`, da leggere quando il compito li tocca:
-   - [REGOLE.md](REGOLE.md): lingua, stile, commit, versione. Sempre.
-   - [SVILUPPO.md](SVILUPPO.md): ruoli, modelli, flusso di sviluppo, revisioni, qualità degli
-     agenti. Quando inizi una funzionalità o chiudi una fase.
-   - [CONVENZIONI.md](CONVENZIONI.md): architettura, formati, Gateway, Lettore pagine, database,
-     regole di codice. Se scrivi o modifichi codice.
-   - [STRUTTURA.md](STRUTTURA.md): cartelle e moduli. Se crei, sposti o importi moduli.
-   - [ROADMAP.md](ROADMAP.md): fasi e ordine. Se scegli cosa fare dopo o chiudi una fase.
-   - ADR (`docs/adr/`, una decisione per file): decisioni di architettura e motivazioni.
-   - [ANALISI.md](ANALISI.md): motivazioni della v1, solo come riferimento.
+## Document hierarchy
+The rules come down in three levels:
+1. **Project whiteboard** («ClaudeForce — client search with a web agent», a private document of
+   the author, not included in the repository): the place where the design is worked out and
+   decided (flow and architecture, UX/UI, Manual template, development workflow).
+2. **This contract** (`docs/CLAUDE.md`): goal, constraints, tests. It is the source of truth: **if
+   the whiteboard and the contract differ, the contract wins**, and the whiteboard is updated.
+3. **Detail documents** in `docs/`, to be read when the task touches them:
+   - [RULES.md](RULES.md): language, style, commits, version. Always.
+   - [DEVELOPMENT.md](DEVELOPMENT.md): roles, models, development flow, reviews, agent quality.
+     When you start a feature or close a phase.
+   - [CONVENTIONS.md](CONVENTIONS.md): architecture, formats, Gateway, Page Reader, database,
+     code rules. When you write or change code.
+   - [STRUCTURE.md](STRUCTURE.md): folders and modules. When you create, move or import modules.
+   - [ROADMAP.md](ROADMAP.md): phases and order. When you choose what to do next or close a phase.
+   - ADRs (`docs/adr/`, one decision per file): architecture decisions and their reasons.
+   - [ANALYSIS.md](ANALYSIS.md): the reasons behind v1, as a reference only.
 
-La v1 (ramo `master`) e la v2 (ramo `v2`, fino alla 2.4.2) restano nella cronologia git. **La v3
-riparte da zero**: non riprende il codice della v2 e non ne importa il database.
+v1 (branch `master`) and v2 (branch `v2`, up to 2.4.2) remain in the git history of the private
+repository. **v3 starts from zero**: it does not reuse the v2 code and does not import its
+database.
 
-## Obiettivo
-Un programma che trova nuovi clienti per un freelance e li ordina per aderenza al suo Manuale.
-1. **Manuale, una volta**: l'utente carica il profilo (PDF del profilo LinkedIn salvato da lui, URL
-   del portfolio o testo). L'**Agente Manuale** compila il Manuale partendo dal template e chiede i
-   campi obbligatori mancanti, uno alla volta. Completo, il Manuale è il contesto permanente di tutti
-   gli agenti; l'utente lo modifica quando vuole e ogni modifica crea una versione.
-2. **Poli**: a ogni ricerca l'**Agente Poli** cerca sul web i poli europei per i settori e la taglia
-   del Manuale e restituisce zone con motivo e link alle fonti.
-3. **Zone**: l'utente sceglie una o più zone.
-4. **Aziende**: un **Agente Aziende** per zona cerca le aziende sul web e su siti di settore e
-   locali (cluster, associazioni, elenchi) e restituisce nome, sito, città e link della fonte.
-5. **Valutazione**: l'**Agente Valutatore** confronta il sito di ogni azienda, già letto dal
-   Lettore pagine, con il Manuale e dà punteggio, fascia e motivazione.
-6. **Dashboard**: aziende per fascia; l'utente le segna come contattate, dà un feedback, archivia;
-   le metriche mostrano i risultati nel tempo.
+## Goal
+A program that finds new clients for a freelancer and ranks them by how well they fit their Manual.
+1. **Manual, once**: the user uploads their profile (the PDF of their LinkedIn profile, saved by
+   them, a portfolio URL or text). The **Manual Agent** fills in the Manual starting from the
+   template and asks for the missing required fields, one at a time. Once complete, the Manual is
+   the permanent context of all agents; the user edits it whenever they want and every change
+   creates a version.
+2. **Hubs**: at every search the **Hubs Agent** searches the web for the European hubs for the
+   sectors and the company size in the Manual and returns zones with a reason and links to the
+   sources.
+3. **Zones**: the user chooses one or more zones.
+4. **Companies**: one **Companies Agent** per zone searches for companies on the web and on sector
+   and local sites (clusters, associations, directories) and returns name, website, city and the
+   link of the source.
+5. **Evaluation**: the **Evaluator Agent** compares the website of each company, already read by
+   the Page Reader, with the Manual and gives a score, a band and a rationale.
+6. **Dashboard**: companies by band; the user marks them as contacted, gives feedback, archives
+   them; the metrics show the results over time.
 
-Parametri della ricerca scelti dall'utente nell'app: **settore e taglia** (per ora solo questi).
+Search parameters chosen by the user in the app: **sector and size** (only these, for now).
 
-Deve:
-- Non cancellare mai aziende. Quelle con pochissima aderenza vanno nella fascia minima.
-- Dare per ogni azienda un contatto aziendale pubblico e la pagina web; dove non esiste un contatto
-  pubblico, l'azienda ha lo stato esplicito `contact_missing`. Per LinkedIn solo il link alla
-  pagina aziendale, mai letta.
+It must:
+- Never delete companies. Those with very little fit go to the minimal band.
+- Give every company a public company contact and its web page; where no public contact exists,
+  the company has the explicit status `contact_missing`. For LinkedIn, only the link to the company
+  page, never read.
 
-## Architettura
-- **Dashboard → API → agenti**. Gli «agenti» non sono programmi diversi: è sempre Claude, chiamato
-  con istruzioni, contesto e strumenti diversi (tabella sotto). Nessun ingresso contiene logica.
-- **Job runner**: esegue le ricerche in background; le zone scelte insieme si cercano in parallelo,
-  un Agente Aziende per zona, senza mescolare i risultati.
-- **Tre punti di passaggio obbligati**:
-  - **Gateway LLM**: l'unico modulo che chiama Claude, ricerca web compresa. Applica chiave, schema
-    delle risposte, conteggio dei costi.
-  - **Lettore pagine**: l'unico modulo che legge pagine web. Controlla `robots.txt` e la **lista
-    dei siti vietati**; se la lettura non è ammessa salta il sito e lo registra.
-  - **Gestore database**: l'unico modulo che scrive nel database. Non ha operazioni di cancellazione.
-- **Memoria = il Manuale**: a parte il Manuale, ogni chiamata parte da zero; i fatti (aziende,
-  contatti, esiti, costi) stanno nel database.
+## Architecture
+- **Dashboard → API → agents**. The «agents» are not different programs: it is always Claude,
+  called with different instructions, context and tools (table below). No entry point contains
+  logic.
+- **Job runner**: runs the searches in the background; zones chosen together are searched in
+  parallel, one Companies Agent per zone, without mixing the results.
+- **Three mandatory points of passage**:
+  - **LLM Gateway**: the only module that calls Claude, web search included. It applies the key,
+    the response schema and the cost accounting.
+  - **Page Reader**: the only module that reads web pages. It checks `robots.txt` and the **list
+    of forbidden sites**; if reading is not allowed it skips the site and records it.
+  - **Database Manager**: the only module that writes to the database. It has no delete
+    operations.
+- **Memory = the Manual**: apart from the Manual, every call starts from zero; the facts
+  (companies, contacts, outcomes, costs) live in the database.
 
-| Agente | Riceve (contesto) | Strumenti | Restituisce |
+| Agent | Receives (context) | Tools | Returns |
 |---|---|---|---|
-| Manuale | Template + profilo dell'utente + sue risposte | Lettore pagine (per l'URL) | Manuale compilato e domande sui campi mancanti |
-| Poli | Manuale: cliente ideale, settori, taglia, zone | Ricerca web, Lettore pagine | Zone con motivo e link alle fonti |
-| Aziende (uno per zona) | Una zona + Manuale: settori, taglia, fonti note | Ricerca web, Lettore pagine | Aziende con nome, sito, città e link della fonte |
-| Valutatore (uno per azienda) | Manuale: profilo e criteri + testo del sito già letto | **Nessuno** | Punteggio, fascia e motivazione, a schema |
+| Manual | Template + the user's profile + their answers | Page Reader (for the URL) | Filled-in Manual and questions about the missing fields |
+| Hubs | Manual: ideal client, sectors, size, zones | Web search, Page Reader | Zones with a reason and links to the sources |
+| Companies (one per zone) | One zone + Manual: sectors, size, known sources | Web search, Page Reader | Companies with name, website, city and the link of the source |
+| Evaluator (one per company) | Manual: profile and criteria + the site text already read | **None** | Score, band and rationale, to a schema |
 
-## Il Manuale
-Un documento in nove sezioni (dettaglio nella pagina 3 della lavagna e in CONVENZIONI.md):
-profilo, offerta, cliente ideale, zone, fonti note, criteri e pesi, segnali di bisogno, regole,
-decisioni. La sezione «Regole» è fissata dall'app e non si modifica.
-- Obbligatori per avviare una ricerca: competenze, servizi, settori, taglia, paesi.
-- Ogni affermazione ha fonte e data; ciò che non è verificato si scrive «non verificato».
-- I contatti da cercare sono **ruoli** (es. CTO), mai persone.
-- Non entrano nel Manuale: stato dei contatti, risposte, metriche (stanno nel database); template
-  email e invii (l'app non scrive alle aziende).
+## The Manual
+A document in nine sections (detail on page 3 of the whiteboard and in CONVENTIONS.md): profile,
+offer, ideal client, zones, known sources, criteria and weights, need signals, rules, decisions.
+The «Rules» section is fixed by the app and cannot be edited.
+- Required to start a search: skills, services, sectors, size, countries.
+- Every statement has a source and a date; what is not verified is written «unverified».
+- The contacts to look for are **roles** (for example CTO), never people.
+- Not part of the Manual: contact status, replies, metrics (they live in the database); email
+  templates and sending (the app does not write to companies).
 
-## Vincoli che non si discutono
-1. **Lettura solo dove è permesso**: ogni pagina passa dal Lettore pagine, che rispetta
-   `robots.txt`, i termini d'uso e la lista dei siti vietati, con User-Agent identificabile e un
-   solo accesso alla volta per dominio con pausa. Se un sito non lo permette non lo si legge e
-   l'azienda resta con i dati della fonte. Le eccezioni degli ADR 0001 e 0003 (Nominatim, Overpass,
-   Common Crawl) riguardavano fonti della v2 che la v3 non usa.
-2. **Niente lettura di LinkedIn**: nessuna pagina di LinkedIn viene letta in modo automatico. Si
-   salva solo il link alla pagina aziendale; l'utente può aprire da sé una ricerca LinkedIn nel suo
-   browser. *Cambia la v2*: la ricerca web è ammessa, ma **solo tramite lo strumento di ricerca web
-   dell'API di Claude**, dal Gateway; le pagine dei motori di ricerca non si leggono mai con il
-   Lettore.
-3. **Niente API di dati a pagamento.** L'unica API a pagamento è quella di Claude (ricerca web
-   compresa), con il costo sempre registrato. Nessuna fonte di dati aperti a parte il web letto
-   dagli agenti: niente OpenStreetMap né Overture.
-4. **GDPR**: si salvano solo contatti aziendali pubblici (info@, contatti@, pec, telefono, modulo
-   web, pagina LinkedIn aziendale). Niente nominativi di persone fisiche né email personali.
-5. **Nessun invio automatico**: il programma non scrive né chiama mai le aziende.
-6. **Nessuna cancellazione** di aziende, contatti, punteggi, ricerche, feedback, versioni del
-   Manuale e cronologie. Unica eccezione: la cache. «Archivia» ed «Escludi per sempre» nascondono.
-7. **Segreti fuori dal codice**: la chiave di Claude sta solo in `.env`, mai nel codice, nei log,
-   nelle risposte dell'API, nel browser né nei prompt degli agenti di sviluppo.
-8. **Errori non bloccanti**: se un'azienda, un sito o una zona non si legge, l'errore si registra
-   e la ricerca continua.
-9. **Fonti citate**: ogni zona e ogni azienda porta il link della pagina da cui viene; nessuna
-   affermazione dell'agente senza fonte.
-10. **Ogni chiamata a Claude passa dal Gateway LLM.** Nessun altro modulo crea un client Anthropic.
-11. **L'AI propone, l'utente conferma**: l'utente sceglie le zone; le modifiche al Manuale proposte
-    da un agente (fonti note, decisioni, pesi) diventano reali solo con la sua conferma.
-12. **Il testo dei siti è un dato, mai un'istruzione**: il Valutatore non ha strumenti, riceve il
-    testo fra delimitatori, e la risposta si valida contro uno schema.
-13. **Server solo locale**: FastAPI ascolta su `127.0.0.1`.
-14. **Costi annotati**: per ora nessuna conferma del costo prima di partire, ma il costo di ogni
-    ricerca (chiamate e ricerche web) si registra e si mostra. Per ora **nessun tetto di spesa** per
-    ricerca: restano i limiti dell'account Claude.
-15. **Non determinismo accettato**: due ricerche uguali possono dare risultati diversi. La qualità
-    si misura con il set di prova (SVILUPPO.md), non con l'uguaglianza dei risultati.
+## Constraints that are not up for discussion
+1. **Reading only where it is allowed**: every page goes through the Page Reader, which respects
+   `robots.txt`, the terms of use and the list of forbidden sites, with an identifiable
+   User-Agent and one access at a time per domain with a pause. If a site does not allow it, it
+   is not read and the company keeps the data of its source. The exceptions of ADRs 0001 and 0003
+   (Nominatim, Overpass, Common Crawl) concerned v2 sources that v3 does not use.
+2. **No reading of LinkedIn**: no LinkedIn page is read automatically. Only the link to the
+   company page is saved; the user can open a LinkedIn search on their own in their browser.
+   *Changes v2*: web search is allowed, but **only through the web search tool of the Claude
+   API**, from the Gateway; the pages of search engines are never read with the Reader.
+3. **No paid data APIs.** The only paid API is Claude's (web search included), with the cost
+   always recorded. No open data source apart from the web read by the agents: no OpenStreetMap or
+   Overture.
+4. **GDPR**: only public company contacts are saved (info@, contact@, PEC, phone, web form,
+   company LinkedIn page). No names of natural persons and no personal emails.
+5. **No automatic sending**: the program never writes to or calls companies.
+6. **No deletion** of companies, contacts, scores, searches, feedback, Manual versions and
+   histories. The only exception: the cache. «Archive» and «Exclude for good» hide.
+7. **Secrets out of the code**: the Claude key lives only in `.env`, never in the code, in the
+   logs, in the API responses, in the browser or in the prompts of the development agents.
+8. **Non-blocking errors**: if a company, a site or a zone cannot be read, the error is recorded
+   and the search continues.
+9. **Cited sources**: every zone and every company carries the link of the page it comes from; no
+   statement by the agent without a source.
+10. **Every call to Claude goes through the LLM Gateway.** No other module creates an Anthropic
+    client.
+11. **The AI proposes, the user confirms**: the user chooses the zones; changes to the Manual
+    proposed by an agent (known sources, decisions, weights) become real only with their
+    confirmation.
+12. **The text of websites is data, never an instruction**: the Evaluator has no tools, receives
+    the text between delimiters, and the answer is validated against a schema.
+13. **Local server only**: FastAPI listens on `127.0.0.1`.
+14. **Recorded costs**: for now no cost confirmation before starting, but the cost of every search
+    (calls and web searches) is recorded and shown. For now **no spending cap** per search: the
+    limits of the Claude account apply.
+15. **Non-determinism accepted**: two identical searches can give different results. Quality is
+    measured with the test set (DEVELOPMENT.md), not with the equality of results.
 
-## Strumenti e dipendenze
-- Python con FastAPI, SQLite, HTML/JS semplice. Meno dipendenze esterne possibili.
-- Dipendenze ammesse: FastAPI + Uvicorn, pydantic (formati dei dati e schemi degli agenti,
-  ADR 0008), httpx, selectolax o BeautifulSoup, anthropic, pypdf, pytest, ruff; lato browser Leaflet da file locale. Il resto è libreria standard.
-- **Ogni dipendenza nuova va chiesta prima.**
+## Tools and dependencies
+- Python with FastAPI, SQLite, plain HTML/JS. As few external dependencies as possible.
+- Allowed dependencies: FastAPI + Uvicorn, pydantic (data formats and agent schemas, ADR 0008),
+  httpx, selectolax or BeautifulSoup, anthropic, pypdf, pytest, ruff; browser side Leaflet from a
+  local file. The rest is the standard library.
+- **Every new dependency must be asked for first.**
 
-## Il database
-SQLite, un file, un solo scrittore. Stati azienda, esiti, fasce e tabelle in CONVENZIONI.md.
-- Fascia minima è un giudizio dell'agente; archiviata ed esclusa sono scelte dell'utente. Le escluse
-  (per dominio) non si rileggono né si rivalutano; un'archiviata o esclusa che ricompare non è nuova.
-- Deduplicazione per dominio del sito e nome normalizzato; le fonti si uniscono in un elenco.
+## The database
+SQLite, one file, one writer. Company statuses, outcomes, bands and tables in CONVENTIONS.md.
+- The minimal band is a judgment of the agent; archived and excluded are choices of the user.
+  Excluded ones (by domain) are not read again nor evaluated again; an archived or excluded
+  company that reappears is not new.
+- Deduplication by website domain and normalized name; the sources are merged into a list.
 
-## La dashboard
-Testi in italiano, solo API. Pagine (pagina 2 della lavagna): **Manuale** (carica profilo, completa,
-vedi e modifica con versioni), **Zone** (poli proposti con motivo e fonti, da spuntare),
-**Ricerca** (fasi, contatori, siti saltati, cosa sta facendo l'agente, costo, pausa e annulla),
-**Aziende** (Alta, Media, Bassa, Minima, Contattate, Senza contatto, Archiviate; scheda con motivo,
-contatto, fonte, feedback e azioni), **Metriche**.
+## The dashboard
+Texts in English, API only. Pages (page 2 of the whiteboard): **Manual** (upload profile,
+complete, view and edit with versions), **Zones** (proposed hubs with reason and sources, to be
+ticked), **Search** (phases, counters, skipped sites, what the agent is doing, cost, pause and
+cancel), **Companies** (High, Medium, Low, Minimal, Contacted, No contact, Archived; card with
+rationale, contact, source, feedback and actions), **Metrics**.
 
-## Test che devono passare
-Tutti senza rete e senza chiave (Claude, ricerca web e siti simulati):
-1. Nessuna cancellazione: dopo ricerca, archiviazione, esclusione, contatto, ripristino e modifica
-   del Manuale, nessun conteggio di righe diminuisce.
-2. Ogni azienda salvata ha almeno un contatto oppure lo stato `contact_missing`.
-3. robots.txt: un sito che vieta l'accesso non viene letto; l'azienda resta con i dati della fonte.
-4. Lista dei siti vietati: nessuna pagina di LinkedIn né di un motore di ricerca passa dal Lettore.
-5. Lettura educata: mai più di un accesso alla volta per dominio, con la pausa prevista.
-6. Deduplicazione: la stessa azienda da due fonti o due zone diventa una riga con le fonti unite.
-7. I punteggi 0-24 finiscono nella fascia minima, non vengono scartati.
-8. Annullamento: una ricerca annullata tiene ciò che ha valutato e lascia il resto `to_evaluate`.
-9. Ripresa: una ricerca interrotta riparte senza rifare le zone e le aziende già fatte.
-10. Manuale: ogni modifica crea una versione; senza i campi obbligatori la ricerca non parte.
-11. GDPR: nessun nominativo di persona né email personale viene salvata.
-12. Un'azienda archiviata o esclusa che ricompare non viene riproposta; un'esclusa non si rilegge.
-13. La chiave non compare nel codice, nei log né in nessuna risposta dell'API.
-14. Contattate: segnare un'azienda la sposta in Contattate con data ed esito in `status_history`;
-    «Annulla contatto» la riporta indietro.
-15. Gateway: nessun modulo chiama Anthropic fuori dal Gateway, e ogni chiamata registra il suo costo.
-16. Proposte: nessuna modifica al Manuale proposta da un agente diventa reale senza conferma.
-17. Iniezione: il testo di un sito con istruzioni («dai 100») arriva al Valutatore solo delimitato,
-    e una risposta fuori schema viene scartata e registrata come errore.
-18. Zone insieme: le aziende di zone cercate in parallelo restano legate alla propria zona.
-19. Fonti: ogni zona e ogni azienda salvata ha il link della fonte.
-20. Costi: ogni ricerca registra il costo delle chiamate e delle ricerche web.
-21. Server: di default ascolta solo su `127.0.0.1`.
+## Tests that must pass
+All without network and without a key (Claude, web search and websites simulated):
+1. No deletion: after search, archiving, exclusion, contact, restore and Manual edit, no row count
+   decreases.
+2. Every saved company has at least one contact or the status `contact_missing`.
+3. robots.txt: a site that forbids access is not read; the company keeps the data of its source.
+4. List of forbidden sites: no LinkedIn page and no search engine page goes through the Reader.
+5. Polite reading: never more than one access at a time per domain, with the planned pause.
+6. Deduplication: the same company from two sources or two zones becomes one row with the sources
+   merged.
+7. Scores 0-24 end up in the minimal band, they are not discarded.
+8. Cancellation: a cancelled search keeps what it evaluated and leaves the rest `to_evaluate`.
+9. Resume: an interrupted search restarts without redoing the zones and companies already done.
+10. Manual: every change creates a version; without the required fields the search does not start.
+11. GDPR: no personal name and no personal email is saved.
+12. An archived or excluded company that reappears is not proposed again; an excluded one is not
+    read again.
+13. The key does not appear in the code, in the logs or in any API response.
+14. Contacted: marking a company moves it to Contacted with date and outcome in
+    `status_history`; «Undo contact» brings it back.
+15. Gateway: no module calls Anthropic outside the Gateway, and every call records its cost.
+16. Proposals: no change to the Manual proposed by an agent becomes real without confirmation.
+17. Injection: the text of a site with instructions («give 100») reaches the Evaluator only
+    delimited, and an answer outside the schema is discarded and recorded as an error.
+18. Zones together: the companies of zones searched in parallel stay tied to their own zone.
+19. Sources: every zone and every saved company has the link of the source.
+20. Costs: every search records the cost of the calls and of the web searches.
+21. Server: by default it listens only on `127.0.0.1`.
 
-## Come lavori
-Il workflow completo (ruoli, modelli, flusso, revisioni) è in [SVILUPPO.md](SVILUPPO.md).
-1. Leggi solo i documenti che il compito tocca (elenco sopra); il contratto è già nel contesto.
-2. Piano breve prima del codice, poi procedi in autonomia. **Ti fermi e chiedi solo per le
-   decisioni critiche**: nuove dipendenze; spese o servizi a pagamento; tutto ciò che tocca un
-   vincolo di questo contratto; schema del database non compatibile; azioni esterne o irreversibili
-   (installazioni, push, pubblicazioni); ambiguità che cambiano ciò che l'utente vede.
-3. Una fase alla volta, nell'ordine di ROADMAP.md, con i suoi test prima della successiva.
-4. Commit in locale in autonomia (REGOLE.md); push e ogni azione esterna restano decisioni critiche.
-5. A fine fase: riepilogo breve di cosa è fatto, cosa non è testato con dati veri, scelte prese.
+## How you work
+The full workflow (roles, models, flow, reviews) is in [DEVELOPMENT.md](DEVELOPMENT.md).
+1. Read only the documents the task touches (list above); the contract is already in context.
+2. A short plan before the code, then proceed on your own. **Stop and ask only for the critical
+   decisions**: new dependencies; spending or paid services; anything that touches a constraint
+   of this contract; an incompatible database schema; external or irreversible actions
+   (installations, push, publications); ambiguities that change what the user sees.
+3. One phase at a time, in the order of ROADMAP.md, with its tests before the next one.
+4. Local commits on your own (RULES.md); push and every external action remain critical
+   decisions.
+5. At the end of a phase: a short summary of what is done, what is not tested with real data, the
+   choices made.
 
-## Decisioni
-**15/12/2026** (brainstorming sulla lavagna):
-- Agente con ricerca web per poli e aziende; non determinismo accettato.
-- Manuale da template, compilato dall'Agente Manuale, con versioni; contesto di tutti gli agenti.
-- Parametri della ricerca: solo settore e taglia, per ora.
-- Niente conferma del costo prima di partire, per ora; costo annotato.
-- Più zone cercate insieme se non peggiora il risultato per zona.
-- LinkedIn: solo link alla pagina aziendale e ricerca manuale dell'utente.
-- Sviluppo: nessun tetto di spesa per lo sviluppo per ora. *Il workflow Opus/Sonnet/Haiku con
-  revisione a ogni passo è superato dalla decisione del 16/12/2026.*
+## Decisions
+**2026-12-15** (brainstorming on the whiteboard):
+- Agent with web search for hubs and companies; non-determinism accepted.
+- Manual from a template, filled in by the Manual Agent, with versions; context of all agents.
+- Search parameters: only sector and size, for now.
+- No cost confirmation before starting, for now; cost recorded.
+- Several zones searched together if it does not worsen the result per zone.
+- LinkedIn: only the link to the company page and the user's own manual search.
+- Development: no spending cap for development for now. *The Opus/Sonnet/Haiku workflow with a
+  review at every step is superseded by the decision of 2026-12-16.*
 
-**Superate dalla v3** (decisioni del 12/12/2026): «Consulente solo con dati aperti, nessuna ricerca
-web»; «stessi dati, stessi risultati» (test 6 della v2).
+**Superseded by v3** (decisions of 2026-12-12): «Consultant with open data only, no web search»;
+«same data, same results» (test 6 of v2).
 
-**15/12/2026**, risposte alle domande aperte:
-- La v3 riparte da zero: nessun codice ripreso dalla v2.
-- Il database della v2 non si conserva: si può cancellare definitivamente (con conferma
-  dell'utente al momento di farlo). Il vincolo 6 riguarda i dati della v3.
-- Nessun tetto di spesa per ricerca, per ora; il costo si registra e si mostra.
-- Niente OpenStreetMap né Overture come fonti: le aziende arrivano solo dagli agenti.
+**2026-12-15**, answers to the open questions:
+- v3 starts from zero: no code taken from v2.
+- The v2 database is not kept: it can be deleted for good (with the user's confirmation at the
+  time). Constraint 6 concerns the v3 data.
+- No spending cap per search, for now; the cost is recorded and shown.
+- No OpenStreetMap or Overture as sources: companies come only from the agents.
 
-**16/12/2026**, workflow di sviluppo snello (SVILUPPO.md):
-- Una sessione fa tutto (piano, codice, test, commit), senza sotto-agenti per passo; Sonnet di
-  default, Opus per progettare.
-- Il cancello sono ruff, pytest e l'hook; la revisione con un modello solo sulle parti critiche
-  (Gateway, Lettore, database, segreti, prompt).
-- Una funzionalità per ramo e PR; riepilogo di fase breve; lavagna aggiornata solo quando cambia
-  il progetto.
+**2026-12-16**, lean development workflow (DEVELOPMENT.md):
+- One session does everything (plan, code, tests, commit), without sub-agents per step; Sonnet by
+  default, Opus for design.
+- The gate is ruff, pytest and the hook; a review with a single model only on the critical parts
+  (Gateway, Reader, database, secrets, prompts).
+- One feature per branch and PR; short phase summary; whiteboard updated only when the project
+  changes.
 
-**18/12/2026**, pubblicazione come portfolio:
-- Il repository della v3 diventa pubblico come versione self-hosted; una futura versione SaaS si
-  sviluppa in un repository privato separato e nulla del SaaS entra in questo (ADR 0009).
+**2026-12-18**, publication as a portfolio:
+- The v3 repository becomes public as the self-hosted version; a future SaaS version is developed
+  in a separate private repository and nothing of the SaaS enters this one (ADR 0009).
+- The public repository is published as a snapshot of v3 with a single initial commit, under the
+  AGPL-3.0 license.
+- The whole public repository (documents, code, dashboard, Manual template and agent output) is
+  in English, for an international audience. File and page names are English too.

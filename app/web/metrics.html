@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metrics - ClaudeForce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Metrics</h1>
+    <nav aria-label="Main"><a href="manual.html">Manual</a><a href="zones.html">Zones</a><a href="search.html">Search</a><a href="companies.html">Companies</a><a href="metrics.html" aria-current="page">Metrics</a></nav>
+  </header>
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+    <button id="reload-go" type="button">Refresh</button>
+
+    <section>
+      <h2>Contacts</h2>
+      <p class="hint">Companies currently marked as contacted, by the last outcome you noted.</p>
+      <ul id="funnel"></ul>
+    </section>
+
+    <section>
+      <h2>By week</h2>
+      <p class="hint">The outcomes noted each week (from the Monday shown).</p>
+      <table id="weeks"></table>
+    </section>
+
+    <section>
+      <h2>Feedback and bands</h2>
+      <p class="hint">Your latest opinion of each company, against the band given by the Evaluator.</p>
+      <table id="feedback"></table>
+    </section>
+
+    <section>
+      <h2>Weights calibration</h2>
+      <p class="hint">From your feedback the program proposes new weights for the criteria. It is only a proposal: it becomes real when you confirm it on the <a href="manual.html">Manual</a> page.</p>
+      <button id="calibrate-go" type="button">Propose weights from feedback</button>
+      <p id="calibrate-result" role="status" aria-live="polite"></p>
+      <table id="calibrate-evidence"></table>
+    </section>
+
+    <section>
+      <h2>Companies by status</h2>
+      <ul id="statuses"></ul>
+    </section>
+
+    <section>
+      <h2>Costs</h2>
+      <ul id="costs"></ul>
+    </section>
+  </main>
+  <script src="metrics.js"></script>
+</body>
+</html>

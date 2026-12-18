@@ -84,7 +84,7 @@ class ManualService:
     def get_version(self, number: int) -> Manual:
         row = self._queries.manual_version(number)
         if row is None:
-            raise ManualError(f"La versione {number} del Manuale non esiste.")
+            raise ManualError(f"Version {number} of the Manual does not exist.")
         return self._from_row(row)
 
     def missing(self) -> list[str]:
@@ -94,7 +94,7 @@ class ManualService:
         return missing_fields(manual, self._template)
 
     def next_question(self) -> tuple[str, str] | None:
-        """First missing required field and its Italian question, or None when complete."""
+        """First missing required field and its question, or None when complete."""
         missing = self.missing()
         if not missing:
             return None
@@ -164,7 +164,7 @@ class ManualService:
         """The Manual with one field set, or None if that changes nothing (not even a source)."""
         section_name = split_path(path)[0]
         if section_name == RULES_SECTION:
-            raise ManualError("La sezione «Regole» è fissata dall'app e non si modifica.")
+            raise ManualError("The «Rules» section is fixed by the app and cannot be edited.")
         if self._template.field(path).type == TYPE_WEIGHTS:
             self._check_weights(path, value)
         on = self._clock()[:DATE_LENGTH]
@@ -182,19 +182,19 @@ class ManualService:
         if not isinstance(value, dict) or any(
             not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in value.values()
         ):
-            raise ManualError(f"Il campo {path} richiede pesi interi e non negativi.")
+            raise ManualError(f"The field {path} requires whole, non-negative weights.")
         if sum(value.values()) != total:
-            raise ManualError(f"I pesi di {path} devono sommare a {total}.")
+            raise ManualError(f"The weights of {path} must add up to {total}.")
 
     def update_text(self, section: str, text: str, created_by: str) -> Manual:
         with self._lock:
             manual = self._require_manual()
             if section == RULES_SECTION:
-                raise ManualError("La sezione «Regole» è fissata dall'app e non si modifica.")
+                raise ManualError("The «Rules» section is fixed by the app and cannot be edited.")
             if section not in self._template.sections:
-                raise ManualError(f"Sezione del Manuale sconosciuta: {section}.")
+                raise ManualError(f"Unknown Manual section: {section}.")
             if not isinstance(text, str):
-                raise ManualError("Il testo di una sezione deve essere una stringa.")
+                raise ManualError("The text of a section must be a string.")
             text = text.strip()
             sections = {k: v.model_copy(deep=True) for k, v in manual.sections.items()}
             target = sections.setdefault(section, Section())
@@ -222,30 +222,30 @@ class ManualService:
             manual = self._require_manual()
             updated = self._build(manual, row["type"], parsed, f"proposal {proposal_id}")
             if updated is None:
-                raise ManualError(f"La proposta {proposal_id} non cambierebbe nulla nel Manuale.")
+                raise ManualError(f"Proposal {proposal_id} would change nothing in the Manual.")
             try:
                 # The proposal is marked and the version saved in one transaction: no half state.
                 version = self._db.confirm_proposal_with_version(
                     proposal_id, self._content(updated.sections), "user", manual.version
                 )
             except VersionConflict as exc:
-                raise ManualError("Il Manuale è cambiato nel frattempo: riprova.") from exc
+                raise ManualError("The Manual changed in the meantime: try again.") from exc
             if version is None:
-                raise ManualError(f"La proposta {proposal_id} è già stata decisa.")
+                raise ManualError(f"Proposal {proposal_id} has already been decided.")
             return self.get_version(version)
 
     def reject_proposal(self, proposal_id: int) -> None:
         with self._lock:
             self._pending(proposal_id)
             if not self._db.decide_proposal(proposal_id, "rejected"):
-                raise ManualError(f"La proposta {proposal_id} è già stata decisa.")
+                raise ManualError(f"Proposal {proposal_id} has already been decided.")
 
     def _pending(self, proposal_id: int) -> dict[str, Any]:
         row = self._queries.proposal(proposal_id)
         if row is None:
-            raise ManualError(f"La proposta {proposal_id} non esiste.")
+            raise ManualError(f"Proposal {proposal_id} does not exist.")
         if row["status"] != "pending":
-            raise ManualError(f"La proposta {proposal_id} è già stata decisa ({row['status']}).")
+            raise ManualError(f"Proposal {proposal_id} has already been decided ({row['status']}).")
         return row
 
     def _check_applicable(self, type_name: str, parsed: Any) -> None:
@@ -253,10 +253,10 @@ class ManualService:
         if type_name == TYPE_MANUAL_CHANGE:
             section_name = split_path(parsed.path)[0]
             if section_name == RULES_SECTION:
-                raise ManualError("La sezione «Regole» è fissata dall'app e non si modifica.")
+                raise ManualError("The «Rules» section is fixed by the app and cannot be edited.")
             spec = self._template.field(parsed.path)
             if spec.type == TYPE_DICT_LIST:
-                raise ManualError("Le liste di voci cambiano solo con le loro proposte.")
+                raise ManualError("Lists of items change only through their proposals.")
             check_value(spec.type, parsed.value, parsed.path)
             if spec.type == TYPE_WEIGHTS:
                 self._check_weights(parsed.path, parsed.value)
@@ -277,7 +277,7 @@ class ManualService:
             item = {"on": parsed.on, "text": parsed.text}
         current = manual.sections[split_path(path)[0]].fields.get(split_path(path)[1], [])
         if len(current) >= self._template.limits.items:
-            raise ManualError(f"{path} contiene già il massimo di voci consentito.")
+            raise ManualError(f"{path} already holds the maximum number of items allowed.")
         return self._changed(manual, path, [*current, item], ref, note=note)
 
     def start_search(self, sector: str, size: str) -> int:
@@ -290,14 +290,14 @@ class ManualService:
             if missing:
                 raise ManualIncomplete(missing)
             if not sector.strip() or not size.strip():
-                raise ManualError("Per cercare servono un settore e una taglia.")
+                raise ManualError("A search needs a sector and a size.")
             return self._db.create_search(manual.version, sector.strip(), size.strip())
 
     # --- internals ----------------------------------------------------------------------------
     def _require_manual(self) -> Manual:
         manual = self.current()
         if manual is None:
-            raise ManualError("Il Manuale non esiste ancora: crealo dal template.")
+            raise ManualError("The Manual does not exist yet: create it from the template.")
         return manual
 
     @staticmethod

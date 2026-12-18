@@ -6,17 +6,17 @@ const API = "/api";
 const STORED_ID = "zonesSearchId";
 const POLL_MS = 3000;
 const TEXT = {
-  running: "Sto cercando nel web, può servire un minuto…",
-  failed: "Ricerca fallita: avviane una nuova.",
-  noZones: "Nessuna zona trovata: cambia settore o taglia e avviane una nuova.",
-  notSearched: "Le zone di questa ricerca non sono ancora state cercate.",
-  choose: "Scegli una o più zone tra quelle proposte.",
-  missingInput: "Scegli il settore e almeno una fascia di taglia.",
-  oldSector: "Ricerca precedente con settore libero: scegli un settore dalla lista.",
-  optionsFailed: "Impossibile caricare le opzioni: riprova.",
-  serverDown: "Server non raggiungibile: riprova.",
-  badResponse: "Risposta del server non valida.",
-  genericError: "Errore inatteso del server.",
+  running: "Searching the web, it may take a minute…",
+  failed: "Search failed: start a new one.",
+  noZones: "No zone found: change the sector or size and start a new search.",
+  notSearched: "The zones of this search have not been searched yet.",
+  choose: "Choose one or more of the proposed zones.",
+  missingInput: "Choose the sector and at least one size band.",
+  oldSector: "Previous search with a free-text sector: choose a sector from the list.",
+  optionsFailed: "Cannot load the options: try again.",
+  serverDown: "Server not reachable: try again.",
+  badResponse: "Invalid response from the server.",
+  genericError: "Unexpected server error.",
 };
 
 const $ = (id) => document.getElementById(id);
@@ -103,7 +103,7 @@ function showError(message, withManualLink = false) {
   const box = $("error");
   box.textContent = message || "";
   if (message && withManualLink) {
-    const link = el("a", "Apri il Manuale");
+    const link = el("a", "Open the Manual");
     link.setAttribute("href", "manual.html");
     box.append(" ", link);
   }
@@ -251,13 +251,13 @@ function renderStatus(search, zones) {
     return;
   }
   const chosen = zones.filter((zone) => zone.status === "selected").length;
-  const link = el("a", "Vai alla ricerca");
-  link.setAttribute("href", `ricerca.html#${id}`);
-  box.replaceChildren(el("span", `Zone scelte: ${chosen}. `), link);
+  const link = el("a", "Go to the search");
+  link.setAttribute("href", `search.html#${id}`);
+  box.replaceChildren(el("span", `Chosen zones: ${chosen}. `), link);
 }
 
 function formatUsd(value) {
-  return Number(value).toLocaleString("it-IT", {
+  return Number(value).toLocaleString("en-US", {
     minimumFractionDigits: 4,
     maximumFractionDigits: 4,
   });
@@ -268,7 +268,7 @@ function show(data) {
   currentFinding = isFindingZones(search);
   renderStatus(search, zones);
   $("cost").textContent =
-    `Costo: ${formatUsd(cost.cost_usd)} USD (${cost.calls} chiamate, ${cost.web_searches} ricerche web)`;
+    `Cost: ${formatUsd(cost.cost_usd)} USD (${cost.calls} calls, ${cost.web_searches} web searches)`;
   renderZones(search, zones);
   if (currentFinding) schedulePoll(search.id);
   else stopPolling();
@@ -295,7 +295,7 @@ function sourceList(sources) {
       link.setAttribute("rel", "noopener noreferrer");
       item.append(link);
     } else {
-      item.append(el("span", source.title || "Fonte"));
+      item.append(el("span", source.title || "Source"));
     }
     list.append(item);
   }
@@ -320,7 +320,7 @@ function renderZones(search, zones) {
   box.replaceChildren();
   editable = search.status === "created" && zones.length > 0;
   const fieldset = el("fieldset");
-  fieldset.append(el("legend", "Zone proposte"));
+  fieldset.append(el("legend", "Proposed zones"));
   for (const zone of zones) fieldset.append(zoneRow(zone));
   box.append(fieldset);
   $("zones-box").hidden = zones.length === 0;

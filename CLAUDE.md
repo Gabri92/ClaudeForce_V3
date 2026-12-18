@@ -1,6 +1,6 @@
 # ClaudeForce v3
 
-Il contratto e tutti i documenti di progetto stanno in `docs/`. Leggi il contratto prima di
-qualsiasi lavoro; da lì segui i documenti di livello 3 pertinenti al compito.
+The contract and all the project documents live in `docs/`. Read the contract before any work;
+from there follow the level-3 documents relevant to the task.
 
 @docs/CLAUDE.md

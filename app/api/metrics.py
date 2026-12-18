@@ -21,5 +21,5 @@ def metrics(services: ServicesDep) -> dict[str, Any]:
 
 @router.post("/metrics/calibration")
 def calibrate_weights(services: ServicesDep) -> dict[str, Any]:
-    """Propose new criteria weights from the feedback; the user confirms it in the Manuale page."""
+    """Propose new criteria weights from the feedback; the user confirms it in the Manual page."""
     return WeightsCalibrator(services.queries, services.manual, services.settings).propose()

@@ -1,4 +1,4 @@
-"""Structure rules of STRUTTURA.md and secrets rules, checked on the source (tests 13, 15)."""
+"""Structure rules of STRUCTURE.md and secrets rules, checked on the source (tests 13, 15)."""
 
 import re
 import subprocess

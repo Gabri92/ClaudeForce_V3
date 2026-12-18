@@ -1,4 +1,4 @@
-"""Errors of the API: each kind of error becomes one fixed Italian answer.
+"""Errors of the API: each kind of error becomes one fixed English answer.
 
 Raw text from the model, the web or the key never reaches a response (contract tests 13, 17).
 """
@@ -18,9 +18,9 @@ from app.common.errors import (
     SearchError,
 )
 
-MSG_BAD_ANSWER = "L'agente non ha dato una risposta valida. Riprova."
-MSG_CONFIG = "Configurazione mancante."
-MSG_BAD_REQUEST = "Richiesta non valida: controlla i dati inviati."
+MSG_BAD_ANSWER = "The agent did not give a valid answer. Try again."
+MSG_CONFIG = "Missing configuration."
+MSG_BAD_REQUEST = "Invalid request: check the data you sent."
 SEARCH_STATUS = {
     "not_found": 404,
     "conflict": 409,
@@ -29,7 +29,7 @@ SEARCH_STATUS = {
     "invalid": 422,
     "bad_choice": 400,
 }
-MSG_INCOMPLETE = "Il Manuale è incompleto: mancano alcuni campi obbligatori."
+MSG_INCOMPLETE = "The Manual is incomplete: some required fields are missing."
 
 
 def install_error_handlers(app: FastAPI) -> None:
@@ -48,7 +48,7 @@ def _manual_error(request: Request, exc: ManualError) -> JSONResponse:
 
 
 def _search_error(request: Request, exc: SearchError) -> JSONResponse:
-    # Written by the search service for the user (Italian); it holds no secret.
+    # Written by the search service for the user (English); it holds no secret.
     return JSONResponse({"detail": str(exc)}, status_code=SEARCH_STATUS.get(exc.kind, 422))
 
 

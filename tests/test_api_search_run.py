@@ -233,7 +233,7 @@ def test_no_runner_is_503_but_progress_works(tmp_path, settings) -> None:
     sid = env.search({"Eindhoven": []})
     for action in ("run", "pause", "cancel", "resume"):
         response = env.post(sid, action)
-        assert response.status_code == 503 and "chiave di Claude" in response.json()["detail"]
+        assert response.status_code == 503 and "Claude key" in response.json()["detail"]
     body = env.progress(sid)
     assert body["can"] == {"run": False, "pause": False, "resume": False, "cancel": False}
 

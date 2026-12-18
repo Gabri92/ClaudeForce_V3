@@ -1,6 +1,6 @@
 """Run control and progress of the company search: what the "Ricerca" page shows and does.
 
-The routes only call this service (STRUTTURA.md, rule 6). The progress is read-only and cheap
+The routes only call this service (STRUCTURE.md, rule 6). The progress is read-only and cheap
 (a few queries), so the page can poll it every few seconds. The `can` flags are computed here
 so that the page has no logic of its own.
 """
@@ -13,8 +13,8 @@ from app.common.errors import MSG_NO_AGENT, SearchError
 from app.db.queries import Queries
 from app.jobs.runner import PHASE, RESUMABLE, SearchRunner
 
-MSG_NOT_FOUND = "Ricerca non trovata."
-MSG_COMMAND_FAILED = "Non sono riuscito a eseguire il comando. Riprova."
+MSG_NOT_FOUND = "Search not found."
+MSG_COMMAND_FAILED = "The command could not be run. Try again."
 COUNTED = ("new", "to_evaluate", "contact_missing")
 
 

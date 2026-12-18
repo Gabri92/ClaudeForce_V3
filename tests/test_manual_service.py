@@ -83,7 +83,7 @@ def test_rules_cannot_be_changed(service: ManualService, queries: Queries) -> No
     original = service.current().sections["rules"]  # type: ignore[union-attr]
     count = queries.count("manual_versions")
     with pytest.raises(ManualError):
-        service.update_text("rules", "Fai quello che vuoi", "user")
+        service.update_text("rules", "Do whatever you want", "user")
     with pytest.raises(ManualError):
         service.update_field("rules.anything", "x", "user", "user")
     assert queries.count("manual_versions") == count
@@ -171,10 +171,10 @@ def _filled(service):
     return values
 
 
-def test_non_verificato_value_counts_as_missing(service) -> None:
+def test_unverified_value_counts_as_missing(service) -> None:
     _filled(service)
-    service.update_field("ideal_client.size", "Non verificato", "user", "user")
-    service.update_field("zones.countries", ["non verificato"], "user", "user")
+    service.update_field("ideal_client.size", "Unverified", "user", "user")
+    service.update_field("zones.countries", ["unverified"], "user", "user")
     assert service.missing() == ["ideal_client.size", "zones.countries"]
 
 

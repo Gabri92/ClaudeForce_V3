@@ -210,7 +210,7 @@ def test_16_stale_confirm_is_refused_without_marking(
 def test_16_proposal_that_changes_nothing_stays_pending(service: ManualService) -> None:
     service.update_field("profile.skills", ["rust"], URL, "user")
     proposal_id = service.propose("manual_change", CHANGE)  # same value, source already known
-    with pytest.raises(ManualError, match="nulla"):
+    with pytest.raises(ManualError, match="nothing"):
         service.confirm_proposal(proposal_id)
     assert [p["id"] for p in service.pending_proposals()] == [proposal_id]
 

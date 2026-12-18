@@ -15,7 +15,7 @@ TYPE_STR_LIST = "list[str]"
 TYPE_WEIGHTS = "dict[str,int]"
 TYPE_DICT_LIST = "list[dict]"
 FIELD_TYPES = (TYPE_STR, TYPE_STR_LIST, TYPE_WEIGHTS, TYPE_DICT_LIST)
-UNVERIFIED_TEXT = "non verificato"
+UNVERIFIED_TEXT = "unverified"
 DATE_LENGTH = 10  # YYYY-MM-DD, the date part of an ISO timestamp
 
 
@@ -66,7 +66,7 @@ class Template(Strict):
         for item in self.fields:
             if item.path == path:
                 return item
-        raise ManualError(f"Campo del Manuale sconosciuto: {path}.")
+        raise ManualError(f"Unknown Manual field: {path}.")
 
     def required(self) -> list[TemplateField]:
         return [f for f in self.fields if f.required]
@@ -97,7 +97,7 @@ def field_type(template: Template, path: str) -> str:
 
 
 def _is_empty(value: Any) -> bool:
-    """Absent, empty, or only the words "non verificato": the value is not really there."""
+    """Absent, empty, or only the words "unverified": the value is not really there."""
     if value is None or value == "" or value == [] or value == {}:
         return True
     items = value if isinstance(value, list) else [value]
@@ -105,7 +105,7 @@ def _is_empty(value: Any) -> bool:
 
 
 def is_filled(manual: Manual, path: str) -> bool:
-    """True if the field has a real value that is not marked "non verificato"."""
+    """True if the field has a real value that is not marked "unverified"."""
     section_name, name = split_path(path)
     section = manual.sections.get(section_name)
     return (
@@ -144,7 +144,7 @@ def check_value(type_name: str, value: Any, path: str) -> Any:
             for k, v in value.items()
         )
     if not ok:
-        raise ManualError(f"Il campo {path} richiede un valore di tipo {type_name}.")
+        raise ManualError(f"The field {path} requires a value of type {type_name}.")
     return value
 
 

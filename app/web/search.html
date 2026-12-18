@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search - ClaudeForce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Search</h1>
+    <nav aria-label="Main"><a href="manual.html">Manual</a><a href="zones.html">Zones</a><a href="search.html" aria-current="page">Search</a><a href="companies.html">Companies</a><a href="metrics.html">Metrics</a></nav>
+  </header>
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section id="empty" hidden>
+      <p>No search yet: choose the zones first.</p>
+      <p><a href="zones.html">Go to the zones</a></p>
+    </section>
+
+    <section id="progress-box" hidden>
+      <h2 id="title"></h2>
+      <p id="status" aria-live="polite"></p>
+      <p id="activity" aria-live="polite"></p>
+      <div id="controls">
+        <button id="run-go" type="button">Start the search</button>
+        <button id="pause-go" type="button">Pause</button>
+        <button id="resume-go" type="button">Resume</button>
+        <button id="cancel-go" type="button">Cancel</button>
+      </div>
+      <p id="cost" aria-live="polite"></p>
+    </section>
+
+    <section id="counts-box" hidden>
+      <h2>Companies</h2>
+      <dl>
+        <dt>Found</dt><dd id="count-found">0</dd>
+        <dt>With contact</dt><dd id="count-to-evaluate">0</dd>
+        <dt>Without contact</dt><dd id="count-contact-missing">0</dd>
+        <dt>Evaluated</dt><dd id="count-evaluated">0</dd>
+        <dt>Still to read</dt><dd id="count-new">0</dd>
+      </dl>
+    </section>
+
+    <section id="zones-box" hidden>
+      <h2>Zones</h2>
+      <ul id="zones"></ul>
+    </section>
+
+    <section id="skipped-box" hidden>
+      <h2>Sites not read</h2>
+      <ul id="skipped"></ul>
+    </section>
+  </main>
+  <script src="search.js"></script>
+</body>
+</html>

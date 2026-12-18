@@ -16,14 +16,14 @@ from app.db.manager import DatabaseManager
 from app.db.queries import Queries
 from app.manual.service import ManualService
 
-MSG_NOT_FOUND = "Ricerca non trovata."
-MSG_ALREADY_FOUND = "Le zone di questa ricerca sono già state cercate."
-MSG_NO_ZONES = "Non ho trovato zone: riprova o cambia settore e taglia."
-MSG_BAD_CHOICE = "Scelta non valida: scegli almeno una zona tra quelle proposte."
-MSG_RUNNING = "La ricerca delle zone è ancora in corso."
-MSG_FAILED = "Questa ricerca è fallita: avviane una nuova."
-MSG_BAD_ZONES = "Le zone trovate dall'agente non sono valide. Riprova con una nuova ricerca."
-MSG_NOT_CHOOSABLE = "Le zone di questa ricerca non si possono scegliere in questo momento."
+MSG_NOT_FOUND = "Search not found."
+MSG_ALREADY_FOUND = "The zones of this search have already been searched."
+MSG_NO_ZONES = "No zones found: try again or change the sector and size."
+MSG_BAD_CHOICE = "Invalid choice: choose at least one of the proposed zones."
+MSG_RUNNING = "The search for zones is still running."
+MSG_FAILED = "This search failed: start a new one."
+MSG_BAD_ZONES = "The zones found by the agent are not valid. Try again with a new search."
+MSG_NOT_CHOOSABLE = "The zones of this search cannot be chosen right now."
 
 
 class SearchService:

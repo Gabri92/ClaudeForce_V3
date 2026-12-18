@@ -24,15 +24,15 @@ USER_REF = "user"
 _BLANK = re.compile(r"\s+")
 _NOT_READ = {
     ReadStatus.BLOCKED_BY_LIST: (
-        "Questo sito non si legge in modo automatico (LinkedIn e i motori di ricerca non si "
-        "leggono mai). Incolla il testo del profilo o carica il PDF."
+        "This site is not read automatically (LinkedIn and search engines are never "
+        "read). Paste the profile text or upload the PDF."
     ),
     ReadStatus.BLOCKED_BY_ROBOTS: (
-        "Il sito non permette la lettura automatica (robots.txt). "
-        "Incolla il testo del profilo o carica il PDF."
+        "The site does not allow automatic reading (robots.txt). "
+        "Paste the profile text or upload the PDF."
     ),
-    ReadStatus.UNREACHABLE: "Il sito non è raggiungibile. Riprova più tardi o incolla il testo.",
-    ReadStatus.ERROR: "La pagina non si può leggere. Incolla il testo del profilo o carica il PDF.",
+    ReadStatus.UNREACHABLE: "The site is not reachable. Try again later or paste the text.",
+    ReadStatus.ERROR: "The page cannot be read. Paste the profile text or upload the PDF.",
 }
 
 
@@ -53,7 +53,7 @@ class ExtractedProfile:
 def extract_profile_text(
     source: ProfileSource, reader: PageReader, settings: Settings
 ) -> ExtractedProfile:
-    """Plain text of the profile, cut at max_input_chars. Raises ManualError (Italian message)."""
+    """Plain text of the profile, cut at max_input_chars. Raises ManualError (English message)."""
     limit = settings.profile.max_input_chars
     if source.kind == "pdf" and isinstance(source.data, bytes):
         text, ref = _from_pdf(source.data, settings), USER_REF
@@ -63,10 +63,10 @@ def extract_profile_text(
     elif source.kind == "text" and isinstance(source.data, str):
         text, ref = source.data.strip(), USER_REF
     else:
-        raise ManualError("Profilo non valido: indica un PDF, un indirizzo web o un testo.")
+        raise ManualError("Invalid profile: give a PDF, a web address or some text.")
     text = text[:limit].strip()
     if not text:
-        raise ManualError("Il profilo è vuoto: incolla il testo o carica un altro file.")
+        raise ManualError("The profile is empty: paste the text or upload another file.")
     return ExtractedProfile(text, ref)
 
 
@@ -74,13 +74,13 @@ def _from_pdf(data: bytes, settings: Settings) -> str:
     cfg = settings.profile
     if len(data) > cfg.max_pdf_bytes:
         raise ManualError(
-            f"Il PDF è troppo grande (massimo {cfg.max_pdf_bytes // 1_000_000} MB). "
-            "Carica un file più piccolo o incolla il testo."
+            f"The PDF is too big (maximum {cfg.max_pdf_bytes // 1_000_000} MB). "
+            "Upload a smaller file or paste the text."
         )
     try:
         pdf = PdfReader(io.BytesIO(data))
         if pdf.is_encrypted:
-            raise ManualError("Il PDF è protetto da password: salvane una copia senza protezione.")
+            raise ManualError("The PDF is password-protected: save a copy without protection.")
         parts: list[str] = []
         size = 0
         for page in pdf.pages[: cfg.max_pdf_pages]:
@@ -92,12 +92,12 @@ def _from_pdf(data: bytes, settings: Settings) -> str:
     except ManualError:
         raise
     except Exception as exc:  # pypdf raises many kinds of errors on hostile files
-        raise ManualError("Il file non è un PDF leggibile. Carica un altro file.") from exc
+        raise ManualError("The file is not a readable PDF. Upload another file.") from exc
     text = "\n".join(p for p in parts if p).strip()
     if not text:
         raise ManualError(
-            "Il PDF non contiene testo leggibile (forse è una scansione). "
-            "Incolla il testo del profilo."
+            "The PDF contains no readable text (maybe it is a scan). "
+            "Paste the profile text."
         )
     return text
 

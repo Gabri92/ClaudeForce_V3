@@ -1,6 +1,6 @@
 """Search routes: create a search, find the hub zones, save the choice, run and follow the search.
 
-The routes only call the search service: no logic lives here (STRUTTURA.md, rule 6).
+The routes only call the search service: no logic lives here (STRUCTURE.md, rule 6).
 """
 
 from __future__ import annotations

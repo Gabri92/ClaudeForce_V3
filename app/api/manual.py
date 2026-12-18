@@ -1,6 +1,6 @@
 """Manual routes: read and edit the Manual, fill it from a profile, answer, proposals.
 
-The routes only call the services: no logic lives here (STRUTTURA.md, rule 6).
+The routes only call the services: no logic lives here (STRUCTURE.md, rule 6).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ router = APIRouter(prefix="/api")
 ServicesDep = Annotated[Services, Depends(get_services)]
 USER = "user"
 PATH_CHARS = 100
-MSG_BAD_PDF = "Il PDF non è valido: il file non è in formato base64."
+MSG_BAD_PDF = "The PDF is not valid: the file is not in base64 format."
 
 
 class FieldIn(Strict):
@@ -77,7 +77,7 @@ def _profile_source(body: ProfileIn) -> ProfileSource:
 
 def _check_size(text: str, limit: int) -> None:
     if len(text) > limit:
-        raise ManualError(f"Il testo è troppo lungo (massimo {limit} caratteri).")
+        raise ManualError(f"The text is too long (maximum {limit} characters).")
 
 
 @router.get("/manual")
@@ -101,7 +101,7 @@ def get_version(number: int, services: ServicesDep) -> dict[str, Any]:
     try:
         return services.manual.get_version(number).model_dump()
     except ManualError as exc:
-        raise HTTPException(status_code=404, detail="Versione del Manuale non trovata.") from exc
+        raise HTTPException(status_code=404, detail="Manual version not found.") from exc
 
 
 @router.put("/manual/fields")

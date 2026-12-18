@@ -2,7 +2,7 @@
 
 Runs with the fake backend and recorded answers: no network, no key. The same set is measured
 with real Claude by scripts/measure_evaluator.py, only on request or at the end of a phase
-(docs/SVILUPPO.md).
+(docs/DEVELOPMENT.md).
 """
 
 import json

@@ -1,6 +1,6 @@
 """Exceptions shared by all modules."""
 
-MSG_NO_AGENT = "L'agente non è attivo: manca la chiave di Claude nel file .env."
+MSG_NO_AGENT = "The agent is not active: the Claude key is missing in the .env file."
 
 
 class ClaudeForceError(Exception):

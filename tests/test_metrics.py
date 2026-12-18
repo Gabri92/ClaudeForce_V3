@@ -1,4 +1,4 @@
-"""Metrics: the numbers of the Metriche page (API) and a static check of the page."""
+"""Metrics: the numbers of the Metrics page (API) and a static check of the page."""
 # ruff: noqa: F811, F401
 
 import re
@@ -76,11 +76,11 @@ def test_costs_come_from_the_recorded_calls(client, services, data) -> None:
 
 
 def test_the_metrics_page_is_served_and_only_reads() -> None:
-    script = (WEB_DIR / "metriche.js").read_text(encoding="utf-8")
-    page = (WEB_DIR / "metriche.html").read_text(encoding="utf-8")
-    assert re.search(r"<title>Metriche[^<]*</title>", page) and 'lang="it"' in page
+    script = (WEB_DIR / "metrics.js").read_text(encoding="utf-8")
+    page = (WEB_DIR / "metrics.html").read_text(encoding="utf-8")
+    assert re.search(r"<title>Metrics[^<]*</title>", page) and 'lang="en"' in page
     for forbidden in ("innerHTML", "outerHTML", "insertAdjacentHTML", "eval(", ".href ="):
         assert forbidden not in script and forbidden not in page
     assert re.findall(r'"POST", "([^"]+)"', script) == ["/metrics/calibration"]
     assert "PUT" not in script and "DELETE" not in script and script.count('"X-ClaudeForce"') == 1
-    assert "Server non raggiungibile: riprova." in script and "loadSeq" in script
+    assert "Server not reachable: try again." in script and "loadSeq" in script

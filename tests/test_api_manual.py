@@ -108,7 +108,7 @@ def test_text_of_a_section_is_updated_and_the_rules_are_fixed(tmp_path, settings
     ok = client.put("/api/manual/sections/offer/text", json={"text": "Consulenza API"})
     assert ok.json()["manual"]["sections"]["offer"]["text"] == "Consulenza API"
     refused = client.put("/api/manual/sections/rules/text", json={"text": "x"})
-    assert refused.status_code == 422 and "Regole" in refused.json()["detail"]
+    assert refused.status_code == 422 and "Rules" in refused.json()["detail"]
 
 
 def test_profile_text_then_answers_until_complete(tmp_path, settings) -> None:
@@ -134,13 +134,13 @@ def test_unknown_field_in_a_request_is_refused_with_fixed_message(tmp_path, sett
     client = client_for(tmp_path, settings)
     response = client.put("/api/manual/fields", json={"path": "a.b", "value": 1, "extra": 2})
     assert response.status_code == 422
-    assert response.json() == {"detail": "Richiesta non valida: controlla i dati inviati."}
+    assert response.json() == {"detail": "Invalid request: check the data you sent."}
 
 
 def test_profile_without_key_is_503(tmp_path, settings) -> None:
     client = client_for(tmp_path, settings)
     response = client.post("/api/manual/profile", json={"kind": "text", "data": PROFILE})
-    assert response.status_code == 503 and "chiave" in response.json()["detail"]
+    assert response.status_code == 503 and "key" in response.json()["detail"]
     assert client.post("/api/manual/answer", json={"path": "a.b", "text": "x"}).status_code == 503
 
 
@@ -154,7 +154,7 @@ def test_config_error_is_503_without_its_details(tmp_path, settings) -> None:
     client = dashboard_client(create_app(dataclasses.replace(services, agent=BrokenAgent())))
     response = client.post("/api/manual/profile", json={"kind": "text", "data": PROFILE})
     assert response.status_code == 503
-    assert response.json() == {"detail": "Configurazione mancante."}
+    assert response.json() == {"detail": "Missing configuration."}
 
 
 def test_out_of_schema_answer_is_502_with_fixed_text(tmp_path, settings) -> None:
@@ -162,7 +162,7 @@ def test_out_of_schema_answer_is_502_with_fixed_text(tmp_path, settings) -> None
     client.post("/api/manual")
     response = client.post("/api/manual/profile", json={"kind": "text", "data": PROFILE})
     assert response.status_code == 502
-    assert response.json() == {"detail": "L'agente non ha dato una risposta valida. Riprova."}
+    assert response.json() == {"detail": "The agent did not give a valid answer. Try again."}
 
 
 def test_pdf_invalid_base64_and_oversized_are_422(tmp_path, settings) -> None:
@@ -172,7 +172,7 @@ def test_pdf_invalid_base64_and_oversized_are_422(tmp_path, settings) -> None:
     assert bad.status_code == 422 and "base64" in bad.json()["detail"]
     big = base64.b64encode(b"%" * (settings.profile.max_pdf_bytes + 1)).decode()
     response = client.post("/api/manual/profile", json={"kind": "pdf", "data": big})
-    assert response.status_code == 422 and "troppo grande" in response.json()["detail"]
+    assert response.status_code == 422 and "too big" in response.json()["detail"]
 
 
 def test_linkedin_url_is_422_and_makes_no_web_request(tmp_path, settings) -> None:
@@ -236,7 +236,7 @@ def test_static_dashboard_is_served_and_has_no_html_injection(tmp_path, settings
     client = client_for(tmp_path, settings)
     page = client.get("/manual.html")
     assert page.status_code == 200
-    assert re.search(r"<title>Manuale[^<]*</title>", page.text)
+    assert re.search(r"<title>Manual[^<]*</title>", page.text)
     assert client.get("/").status_code == 200 and "manual.html" in client.get("/").text
     script = (WEB_DIR / "manual.js").read_text(encoding="utf-8")
     for forbidden in ("innerHTML", "insertAdjacentHTML", "document.write"):

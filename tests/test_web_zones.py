@@ -2,7 +2,7 @@
 
 These tests read zones.html and zones.js as text and check the rules that can be seen in the
 source: no HTML built from strings, the change header on every POST/PUT, only http(s) links,
-the checkboxes set only from the server status, Italian text, and the nav links. They do not
+the checkboxes set only from the server status, English text, and the nav links. They do not
 run the page; the syntax check with node is the only execution, and it is skipped without node.
 """
 
@@ -36,8 +36,8 @@ def read(name: str) -> str:
 def test_zones_page_and_script_are_served() -> None:
     page = client().get("/zones.html")
     assert page.status_code == 200
-    assert re.search(r"<title>Zone[^<]*</title>", page.text)
-    assert 'lang="it"' in page.text
+    assert re.search(r"<title>Zones[^<]*</title>", page.text)
+    assert 'lang="en"' in page.text
     assert client().get("/zones.js").status_code == 200
 
 
@@ -96,25 +96,25 @@ def test_polling_and_request_guards_are_present() -> None:
 
 def test_no_raw_technical_text_is_shown() -> None:
     script = read("zones.js")
-    assert "Campi mancanti" not in script
+    assert "Missing fields" not in script
     assert "USD" in script
 
 
-def test_zones_page_text_is_italian() -> None:
+def test_zones_page_text_is_english() -> None:
     page = read("zones.html")
     script = read("zones.js")
-    assert "Cerca i poli" in page
-    assert "Conferma le zone scelte" in page
-    assert "Sto cercando nel web, può servire un minuto…" in script
-    assert "Ricerca fallita: avviane una nuova." in script
-    assert "Server non raggiungibile: riprova." in script
+    assert "Find the hubs" in page
+    assert "Confirm the chosen zones" in page
+    assert "Searching the web, it may take a minute…" in script
+    assert "Search failed: start a new one." in script
+    assert "Server not reachable: try again." in script
 
 
 def test_nav_links_both_pages_with_accessible_current_page() -> None:
-    for name, current in (("manual.html", "Manuale"), ("zones.html", "Zone")):
+    for name, current in (("manual.html", "Manual"), ("zones.html", "Zones")):
         text = read(name)
         assert 'href="manual.html"' in text and 'href="zones.html"' in text
-        assert 'aria-label="Principale"' in text
+        assert 'aria-label="Main"' in text
         assert 'aria-current="page"' in text
         assert re.search(rf'aria-current="page">{current}</a>|>{current}</a>', text)
 
@@ -149,12 +149,12 @@ def test_zones_script_is_valid_javascript() -> None:
 def test_sector_and_size_are_chosen_from_the_server_options() -> None:
     page = read("zones.html")
     script = read("zones.js")
-    assert '<select id="sector">' in page and "Scegli un settore" in page
-    assert re.search(r"<fieldset[^>]*>\s*<legend>Taglia \(dipendenti\): una o più fasce", page)
-    assert "Le fasce sono quelle dei profili LinkedIn." in page
+    assert '<select id="sector">' in page and "Choose a sector" in page
+    assert re.search(r"<fieldset[^>]*>\s*<legend>Size \(employees\): one or more bands", page)
+    assert "The bands are the ones used by LinkedIn profiles." in page
     assert 'type="text"' not in page
     assert 'api("GET", "/taxonomy")' in script
-    assert "Impossibile caricare le opzioni: riprova." in script
+    assert "Cannot load the options: try again." in script
     assert "{ sector, sizes }" in script
 
 
@@ -168,7 +168,7 @@ def test_search_button_waits_for_a_sector_and_a_band() -> None:
 def test_options_failure_keeps_the_error_and_offers_a_retry() -> None:
     page = read("zones.html")
     script = read("zones.js")
-    assert re.search(r'id="options-retry"[^>]*hidden[^>]*>Riprova</button>', page)
+    assert re.search(r'id="options-retry"[^>]*hidden[^>]*>Retry</button>', page)
     assert 'addEventListener("click", start)' in script
     # No stored search is loaded over the error when the options failed.
     assert "if (!(await loadOptions())) return;" in script
@@ -178,4 +178,4 @@ def test_old_free_text_sector_shows_a_hint() -> None:
     page = read("zones.html")
     script = read("zones.js")
     assert 'id="form-hint"' in page
-    assert "Ricerca precedente con settore libero: scegli un settore dalla lista." in script
+    assert "Previous search with a free-text sector: choose a sector from the list." in script

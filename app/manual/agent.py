@@ -128,18 +128,18 @@ class ManualAgent:
     def answer(self, path: str, text: str) -> Manual:
         """Turn the user's free answer into the value of one missing required field."""
         if path not in self._service.missing():
-            raise ManualError("Questo campo non è tra quelli ancora da compilare.")
+            raise ManualError("This field is not among those still to be filled in.")
         text = text.strip()
         if not text:
-            raise ManualError("La risposta è vuota: scrivi qualcosa.")
+            raise ManualError("The answer is empty: write something.")
         if len(text) > self._settings.profile.max_answer_chars:
             raise ManualError(
-                f"La risposta è troppo lunga (massimo {self._settings.profile.max_answer_chars} "
-                "caratteri): accorciala."
+                f"The answer is too long (maximum {self._settings.profile.max_answer_chars} "
+                "characters): shorten it."
             )
         spec = self._service.template.field(path)
         if spec.type not in FILLABLE_TYPES:
-            raise ManualError("Questo campo non si compila con una risposta libera.")
+            raise ManualError("This field cannot be filled with a free-text answer.")
         result = self._gateway.run(
             LLMRequest(
                 agent=AGENT_NAME,
@@ -152,7 +152,7 @@ class ManualAgent:
         value = result.data.value if result.data.understood else None
         value = self._fitting(path, value, {path: spec.type})
         if value is None:
-            raise ManualError("Non ho capito la risposta: riformulala in modo più chiaro.")
+            raise ManualError("I did not understand the answer: please rephrase it more clearly.")
         return self._service.update_field(path, value, USER_REF, CREATED_BY)
 
     def next_question(self) -> tuple[str, str] | None:

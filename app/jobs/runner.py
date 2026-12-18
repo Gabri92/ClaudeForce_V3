@@ -42,14 +42,14 @@ from app.reader.reader import PageReader
 
 log = logging.getLogger(__name__)
 
-MSG_NOT_FOUND = "Ricerca non trovata."
-MSG_NOT_STARTABLE = "Questa ricerca non è pronta: scegli prima le zone."
-MSG_BUSY = "C'è già una ricerca in corso."
-MSG_NOT_RESUMABLE = "Si può riprendere solo una ricerca in pausa."
-MSG_NOT_RUNNING = "La ricerca non è in corso."
-MSG_NOT_CANCELLABLE = "Questa ricerca non si può annullare."
-MSG_NO_EVALUATOR = "Il Valutatore non è attivo: manca la chiave di Claude nel file .env."
-MSG_NO_MANUAL = "Manca il Manuale: compilalo prima di valutare."
+MSG_NOT_FOUND = "Search not found."
+MSG_NOT_STARTABLE = "This search is not ready: choose the zones first."
+MSG_BUSY = "A search is already running."
+MSG_NOT_RESUMABLE = "Only a paused search can be resumed."
+MSG_NOT_RUNNING = "The search is not running."
+MSG_NOT_CANCELLABLE = "This search cannot be cancelled."
+MSG_NO_EVALUATOR = "The Evaluator is not active: the Claude key is missing in the .env file."
+MSG_NO_MANUAL = "The Manual is missing: fill it in before evaluating."
 BACKLOG_KEY = 0  # the id of the evaluation of the saved companies in the runs (no search has it)
 
 PHASE = "companies"

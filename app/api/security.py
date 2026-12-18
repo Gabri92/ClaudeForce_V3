@@ -16,8 +16,8 @@ from app.common.settings import ServerSettings
 CLIENT_HEADER = "x-claudeforce"
 CLIENT_HEADER_VALUE = "1"
 SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
-MSG_FORBIDDEN = "Richiesta non consentita: usa la dashboard di ClaudeForce."
-MSG_TOO_BIG = "La richiesta è troppo grande."
+MSG_FORBIDDEN = "Request not allowed: use the ClaudeForce dashboard."
+MSG_TOO_BIG = "The request is too big."
 
 
 def install_security(app: FastAPI, server: ServerSettings) -> None:

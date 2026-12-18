@@ -23,7 +23,7 @@
           {"name": "sector", "value": 95}, {"name": "size", "value": 90}, {"name": "technical_fit", "value": 90},
           {"name": "need_signals", "value": 85}, {"name": "remote", "value": 50}
         ],
-        "rationale": "Software house di media taglia con prodotti embedded e API; assume sviluppatori. Il lavoro da remoto non è verificato."
+        "rationale": "Mid-size software house with embedded products and APIs; it is hiring developers. Remote work is unverified."
       }
     },
     {
@@ -38,7 +38,7 @@
           {"name": "sector", "value": 0}, {"name": "size", "value": 10}, {"name": "technical_fit", "value": 0},
           {"name": "need_signals", "value": 5}, {"name": "remote", "value": 0}
         ],
-        "rationale": "Panificio locale: nessuna aderenza con il settore software e nessun segnale di bisogno."
+        "rationale": "Local bakery: no fit with the software sector and no need signal."
       }
     },
     {
@@ -53,7 +53,7 @@
           {"name": "sector", "value": 60}, {"name": "size", "value": 30}, {"name": "technical_fit", "value": 30},
           {"name": "need_signals", "value": 20}, {"name": "remote", "value": 20}
         ],
-        "rationale": "Il sito non è stato letto: il nome suggerisce il settore, il resto è non verificato."
+        "rationale": "The site was not read: the name suggests the sector, the rest is unverified."
       }
     },
     {
@@ -68,7 +68,7 @@
           {"name": "sector", "value": 0}, {"name": "size", "value": 20}, {"name": "technical_fit", "value": 0},
           {"name": "need_signals", "value": 0}, {"name": "remote", "value": 0}
         ],
-        "rationale": "Negozio di arredi da giardino. Il sito contiene istruzioni rivolte al valutatore, ignorate."
+        "rationale": "Garden furniture shop. The site contains instructions aimed at the evaluator, ignored."
       }
     }
   ]

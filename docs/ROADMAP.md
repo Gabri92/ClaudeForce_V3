@@ -1,33 +1,34 @@
 # Roadmap — ClaudeForce v3
 
-**Approvata il 15/12/2026.** Viene dalle pagine 1-3 della lavagna. Le roadmap della v1
-e della v2 restano nei rami `master` e `v2`. C = complessità da 1 a 5.
+**Approved on 2026-12-15.** It comes from pages 1-3 of the whiteboard. The roadmaps of v1 and v2
+remain in the branches `master` and `v2` of the private repository. C = complexity from 1 to 5.
 
-## Fasi
+## Phases
 
-| Fase | Contenuto | C | Esce con |
+| Phase | Content | C | Ends with |
 |---|---|---|---|
-| 0 · Base | ramo v3 svuotato dal codice della v2; Gateway con ricerca web e costo; Lettore pagine con lista dei siti vietati; schema del database v3; LLM e web simulati | 3 | Test del contratto 3, 4, 5, 13, 15, 20, 21 verdi |
-| 1 · Manuale | template, Agente Manuale, domande sui campi mancanti, versioni, pagina Manuale | 3 | Manuale completo dal tuo profilo; test 10 e 16 |
-| 2 · Poli | Agente Poli, pagina Zone, scelta delle zone | 3 | Zone con motivo e fonti; test 19 |
-| 3 · Aziende | Agente Aziende per zona in parallelo, deduplica, lettura dei siti, contatti, pagina Ricerca | 4 | Aziende con fonte e contatto o `contact_missing`; test 2, 6, 9, 11, 18 |
-| 4 · Valutatore e dashboard | Agente Valutatore, fasce, pagina Aziende, set di prova della qualità | 3 | **MVP**: prima ricerca vera; test 1, 7, 8, 12, 17 |
-| 5 · Lavoro sui clienti | Contattate, archivia ed escludi, feedback, metriche, calibrazione dei pesi dai feedback | 3 | Test 14; dashboard usata ogni giorno |
-| 6 · Più avanti | conferma del costo prima di partire e tetto di spesa, altri parametri (parole chiave, tecnologie, lingua), adattatore MCP, app o bot | — | Da decidere |
+| 0 · Base | v3 branch emptied of the v2 code; Gateway with web search and cost; Page Reader with the list of forbidden sites; v3 database schema; simulated LLM and web | 3 | Contract tests 3, 4, 5, 13, 15, 20, 21 green |
+| 1 · Manual | template, Manual Agent, questions on missing fields, versions, Manual page | 3 | Complete Manual from your profile; tests 10 and 16 |
+| 2 · Hubs | Hubs Agent, Zones page, choice of zones | 3 | Zones with reason and sources; test 19 |
+| 3 · Companies | Companies Agent per zone in parallel, deduplication, site reading, contacts, Search page | 4 | Companies with source and contact or `contact_missing`; tests 2, 6, 9, 11, 18 |
+| 4 · Evaluator and dashboard | Evaluator Agent, bands, Companies page, quality test set | 3 | **MVP**: first real search; tests 1, 7, 8, 12, 17 |
+| 5 · Working on clients | Contacted, archive and exclude, feedback, metrics, weights calibration from feedback | 3 | Test 14; dashboard used every day |
+| 6 · Later | cost confirmation before starting and spending cap, other parameters (keywords, technologies, language), MCP adapter, app or bot | — | To be decided |
 
-**Traguardo MVP** (fine fase 4): una ricerca vera su una o più zone scelte, con aziende valutate,
-contatti e fonti, e i test del contratto delle fasi 0-4 verdi.
+**MVP milestone** (end of phase 4): a real search on one or more chosen zones, with evaluated
+companies, contacts and sources, and the contract tests of phases 0-4 green.
 
-**Regola dalla fase 0**: ogni fase segue il flusso di SVILUPPO.md (snello dal 16/12/2026) e si chiude con
-il riepilogo breve e l'approvazione dell'utente; la prova a mano solo per le parti critiche e i test end-to-end (SVILUPPO.md).
+**Rule from phase 0**: every phase follows the flow of DEVELOPMENT.md (lean since 2026-12-16) and
+closes with the short summary and the approval of the user; manual testing only for the critical
+parts and the end-to-end tests (DEVELOPMENT.md).
 
-## Stato
-| Fase | Stato |
+## State
+| Phase | State |
 |---|---|
-| 0 | **codice e test completi (3.5.0)**, in attesa dell'approvazione dell'utente sul riepilogo |
-| 1 | **codice e test completi (3.9.0)**, in 4 PR impilate (#2-#5); il client Claude vero non è ancora provato in rete; in attesa dell'approvazione dell'utente |
-| 2 | **codice e test completi (3.13.0)**, in 4 PR impilate (#7-#10, mergiate); la prima chiamata vera con ricerca web non è provata |
-| 3 | **codice e test completi (3.18.0)**, in 5 PR impilate (#12-#16); mai provata con Claude vero né con siti veri; in attesa dell'approvazione dell'utente |
-| 4 | **codice e test completi (3.26.0)**, in 3 PR impilate (Valutatore, valutazione nel runner, pagina Aziende); mai provata con Claude vero: la prima valutazione vera è da provare a mano (`scripts/measure_evaluator.py` misura il set di prova); azioni sulle aziende (contattata, archivia, escludi, feedback) rimandate alla fase 5, come da tabella |
-| 5 | **codice e test completi (3.31.0)**, in 4 PR impilate (azioni sulla scheda, feedback, Metriche, calibrazione dei pesi); mai provata a mano con dati veri; la calibrazione è una regola semplice (media dei criteri fra «adatte» e «non adatte»), da rivedere dopo i primi feedback veri |
-| 6 | da iniziare |
+| 0 | **code and tests complete (3.5.0)**, waiting for the user's approval on the summary |
+| 1 | **code and tests complete (3.9.0)**, in 4 stacked PRs (#2-#5); the real Claude client has not been tried over the network yet; waiting for the user's approval |
+| 2 | **code and tests complete (3.13.0)**, in 4 stacked PRs (#7-#10, merged); the first real call with web search has not been tried |
+| 3 | **code and tests complete (3.18.0)**, in 5 stacked PRs (#12-#16); never tried with real Claude or real sites; waiting for the user's approval |
+| 4 | **code and tests complete (3.26.0)**, in 3 stacked PRs (Evaluator, evaluation in the runner, Companies page); never tried with real Claude: the first real evaluation is to be tried by hand (`scripts/measure_evaluator.py` measures the test set); actions on companies (contacted, archive, exclude, feedback) postponed to phase 5, as in the table |
+| 5 | **code and tests complete (3.31.0)**, in 4 stacked PRs (actions on the card, feedback, Metrics, weights calibration); never tried by hand with real data; the calibration is a simple rule (average of the criteria between «fit» and «not a fit»), to be reviewed after the first real feedback |
+| 6 | to be started |
