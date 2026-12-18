@@ -1,0 +1,118 @@
+# Local-language search terms per country (ISO 3166-1 alpha-2, GB for the United Kingdom).
+# The agents search the web in English AND in the language of the zone's country, with these
+# terms: member lists in the local language are often the best sources. Each country has its
+# `language` (what the model is told) and `terms`, in this order: members, associated
+# companies, exhibitors, company directory, cluster, chamber of commerce (plus a few more).
+# Edit freely; keep the file in UTF-8.
+
+[ES]
+language = "Spanish (and Catalan, Basque, Galician where the zone is in those regions)"
+terms = ["socios", "empresas asociadas", "expositores", "directorio de empresas", "clúster", "cámara de comercio", "empreses sòcies", "enpresa bazkideak"]
+
+[PT]
+language = "Portuguese"
+terms = ["associados", "empresas associadas", "expositores", "diretório de empresas", "cluster", "câmara de comércio", "membros", "empresas membros"]
+
+[IT]
+language = "Italian"
+terms = ["soci", "aziende associate", "espositori", "elenco aziende", "distretto", "camera di commercio", "associati", "aziende socie"]
+
+[FR]
+language = "French"
+terms = ["membres", "entreprises adhérentes", "exposants", "annuaire des entreprises", "pôle de compétitivité", "chambre de commerce", "adhérents", "entreprises membres"]
+
+[DE]
+language = "German"
+terms = ["Mitglieder", "Mitgliedsunternehmen", "Aussteller", "Firmenverzeichnis", "Cluster", "Industrie- und Handelskammer", "Verband", "Firmenverzeichnis Mitglieder"]
+
+[AT]
+language = "German (Austrian)"
+terms = ["Mitglieder", "Mitgliedsunternehmen", "Aussteller", "Firmenverzeichnis", "Cluster", "Wirtschaftskammer", "Verband", "Partnerbetriebe"]
+
+[CH]
+language = "German, French and Italian, depending on the region"
+terms = ["Mitglieder", "membres", "soci", "Aussteller", "exposants", "Firmenverzeichnis", "Cluster", "Handelskammer"]
+
+[NL]
+language = "Dutch"
+terms = ["leden", "deelnemers", "exposanten", "bedrijvengids", "cluster", "kamer van koophandel", "ledenlijst", "aangesloten bedrijven"]
+
+[BE]
+language = "Dutch (Flanders), French (Wallonia, Brussels)"
+terms = ["leden", "deelnemers", "exposanten", "bedrijvengids", "membres", "exposants", "annuaire des entreprises", "kamer van koophandel"]
+
+[LU]
+language = "French and German (and Luxembourgish)"
+terms = ["membres", "Mitglieder", "exposants", "Aussteller", "annuaire des entreprises", "cluster", "chambre de commerce", "Handelskammer"]
+
+[PL]
+language = "Polish"
+terms = ["członkowie", "firmy członkowskie", "wystawcy", "katalog firm", "klaster", "izba gospodarcza", "lista członków", "stowarzyszenie"]
+
+[CZ]
+language = "Czech"
+terms = ["členové", "členské firmy", "vystavovatelé", "adresář firem", "klastr", "hospodářská komora", "seznam členů", "asociace"]
+
+[SK]
+language = "Slovak"
+terms = ["členovia", "členské firmy", "vystavovatelia", "adresár firiem", "klaster", "obchodná komora", "zoznam členov", "asociácia"]
+
+[HU]
+language = "Hungarian"
+terms = ["tagok", "tagvállalatok", "kiállítók", "cégtár", "klaszter", "kereskedelmi kamara", "tagjaink", "szövetség"]
+
+[RO]
+language = "Romanian"
+terms = ["membri", "companii membre", "expozanți", "director de companii", "cluster", "camera de comerț", "lista membrilor", "asociația"]
+
+[BG]
+language = "Bulgarian"
+terms = ["членове", "фирми членове", "изложители", "фирмен указател", "клъстер", "търговска камара", "списък на членовете", "асоциация"]
+
+[GR]
+language = "Greek"
+terms = ["μέλη", "συνεργαζόμενες εταιρείες", "εκθέτες", "επιχειρηματικός κατάλογος", "σύμπλεγμα επιχειρήσεων", "εμπορικό επιμελητήριο", "κατάλογος μελών", "σύνδεσμος"]
+
+[SE]
+language = "Swedish"
+terms = ["medlemmar", "medlemsföretag", "utställare", "företagskatalog", "kluster", "handelskammare", "medlemsförteckning", "branschförening"]
+
+[DK]
+language = "Danish"
+terms = ["medlemmer", "medlemsvirksomheder", "udstillere", "virksomhedsregister", "klynge", "handelskammer", "medlemsliste", "brancheforening"]
+
+[FI]
+language = "Finnish"
+terms = ["jäsenet", "jäsenyritykset", "näytteilleasettajat", "yrityshakemisto", "klusteri", "kauppakamari", "jäsenluettelo", "yhdistys"]
+
+[NO]
+language = "Norwegian"
+terms = ["medlemmer", "medlemsbedrifter", "utstillere", "bedriftskatalog", "klynge", "handelskammer", "medlemsliste", "bransjeforening"]
+
+[IE]
+language = "English (Irish)"
+terms = ["members", "member companies", "exhibitors", "company directory", "cluster", "chamber of commerce", "membership list", "industry association"]
+
+[GB]
+language = "English (British)"
+terms = ["members", "member companies", "exhibitors", "company directory", "cluster", "chamber of commerce", "membership list", "trade association"]
+
+[EE]
+language = "Estonian"
+terms = ["liikmed", "liikmesettevõtted", "näitusel osalejad", "ettevõtete register", "klaster", "kaubanduskoda", "liikmete nimekiri", "ühing"]
+
+[LV]
+language = "Latvian"
+terms = ["biedri", "biedru uzņēmumi", "izstādes dalībnieki", "uzņēmumu katalogs", "klasteris", "tirdzniecības kamera", "biedru saraksts", "asociācija"]
+
+[LT]
+language = "Lithuanian"
+terms = ["nariai", "narių įmonės", "dalyviai", "įmonių katalogas", "klasteris", "prekybos rūmai", "narių sąrašas", "asociacija"]
+
+[SI]
+language = "Slovenian"
+terms = ["člani", "članice", "razstavljavci", "imenik podjetij", "gručenje", "gospodarska zbornica", "seznam članov", "združenje"]
+
+[HR]
+language = "Croatian"
+terms = ["članovi", "tvrtke članice", "izlagači", "imenik tvrtki", "klaster", "gospodarska komora", "popis članova", "udruga"]

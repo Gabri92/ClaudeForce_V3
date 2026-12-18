@@ -1,0 +1,228 @@
+# ClaudeForce v3 configuration. Every adjustable value lives here; secrets live only in .env.
+# Missing or unknown keys are a configuration error (see app/common/settings.py).
+
+[server]
+# The server only listens on the local machine (contract constraint 13): settings.py refuses
+# any host that is not in loopback_hosts.
+host = "127.0.0.1"
+port = 8000
+loopback_hosts = ["127.0.0.1", "localhost", "::1"]
+# Largest request body the API accepts (a profile PDF in base64 is the biggest one).
+max_body_bytes = 8000000
+
+[database]
+# New v3 file. Data and databases live in data/, outside git.
+path = "data/clientsearch-v3.db"
+
+[bands]
+# Lower bound of each band; "minimal" is everything below low_min (0-24).
+high_min = 75
+medium_min = 50
+low_min = 25
+
+[llm]
+# Default model of the agents; each call may override it.
+model = "claude-haiku-5-5"
+max_tokens = 4096
+timeout_s = 120.0
+# Web searches the Claude web search tool may run in one call.
+max_web_searches = 5
+# Dollars per 1000 web searches. Rate to verify against the Anthropic pricing page before the
+# first real search; costs are only recorded, never capped (contract constraint 14).
+web_search_usd_per_1000 = 10.0
+# Type name of the Claude web search tool (a server tool of the API). To verify against the
+# API documentation before the first real call.
+web_search_tool_type = "web_search_20250305"
+# Delimiters wrapped around external text (sites, PDFs, search results): it is data, not
+# instructions (contract constraint 12).
+data_open = "<<<EXTERNAL_DATA"
+data_close = "EXTERNAL_DATA>>>"
+
+[llm.pricing.claude-haiku-5-5]
+# Dollars per million tokens. Placeholder values taken from the v2 configuration (read on
+# 13/12/2026): check them on the Anthropic pricing page before relying on the recorded cost.
+input_per_mtok = 0.10
+output_per_mtok = 0.50
+
+[reader]
+user_agent_name = "ClaudeForce"
+# Contact shown in the User-Agent so site owners can reach whoever runs the tool.
+# Set it to your own email or page before the first real reading.
+contact = "contact-not-set"
+timeout_s = 15.0
+# Pages bigger than this are cut and marked truncated.
+max_bytes = 1000000
+max_redirects = 5
+# Pause between two requests to the same domain, in seconds. One request at a time per domain.
+domain_pause_s = 2.0
+allowed_content_types = ["text/html", "text/plain", "application/xhtml+xml"]
+# Pages read per company site (home, contacts, about).
+max_pages_per_site = 4
+# Hours a page or a robots.txt stays in the cache.
+page_ttl_hours = 168
+robots_ttl_hours = 24
+# List of sites that are never read (LinkedIn, search engines, sites that forbid reading).
+blocked_sites_file = "reference/blocked_sites.toml"
+
+[manual]
+# Template of the Manual (nine sections, required fields, default weights and fixed rules).
+template_file = "reference/manual_template.json"
+
+[profile]
+# Limits on what the user gives the Manual agent: a PDF profile, a page or a text.
+max_pdf_bytes = 5000000
+max_pdf_pages = 12
+# Characters of profile text sent to the model (the rest is cut).
+max_input_chars = 20000
+# Characters of one free-text answer to a question.
+max_answer_chars = 1000
+
+[hubs]
+# Output budget of the call (up to max_zones zones with reasons and sources; 4096 was cut short).
+max_tokens = 8000
+# Zones kept from one answer of the Hubs agent (the rest is dropped).
+max_zones = 8
+# Characters of the reason of a zone (longer text is cut).
+max_reason_chars = 600
+max_sources_per_zone = 5
+# Characters of each Manual or user value that enters the prompt.
+max_context_chars = 300
+# Characters of the name of a zone and of the title of a source (longer text is cut).
+max_name_chars = 120
+max_title_chars = 200
+# Larger estimates of companies are not believed and become null.
+max_estimated_companies = 1000000
+
+[companies_agent]
+# Companies kept from one answer of the Companies agent (one zone; the rest is dropped).
+# Fewer is fine: a long list of weak companies is worse than a short one.
+max_companies = 60
+# Characters of the name of a company (longer text is cut).
+max_name_chars = 120
+# Characters of the city, sector hint and size hint of a company (longer text is cut).
+max_hint_chars = 120
+# Characters of each Manual or user value that enters the prompt.
+max_context_chars = 300
+# Characters of the known sources of the Manual (cut at item boundaries, so URLs stay whole).
+max_sources_chars = 1500
+# Output budget of the call (the answer carries up to max_companies companies).
+max_tokens = 8000
+# Step 1 (sources): output budget of the call that finds sector and local member lists.
+max_tokens_sources = 5000
+# Step 1: sector and local lists kept per zone (clusters, associations, chambers, fairs).
+max_sources = 6
+# Step 2: sources given to each company call (more calls, each focused on fewer pages).
+sources_per_call = 2
+# Step 2: at most this many company calls per zone (sources beyond calls * per call are unused).
+max_company_calls = 3
+# Web searches allowed in one call of step 1 and in one call of step 2.
+max_web_searches_sources = 6
+max_web_searches_companies = 10
+# Generic aggregators: never kept as sources of step 1; a company found only on one of them
+# is kept only if it has its own website. A host matches itself and its subdomains.
+generic_hosts = [
+    "revenuebase.ai", "reshark.io", "zoominfo.com", "crunchbase.com", "wikipedia.org",
+    "dnb.com", "linkedin.com", "glassdoor.com", "indeed.com", "growjo.com", "rocketreach.co",
+    "apollo.io", "owler.com", "g2.com", "howtorobot.com",
+]
+# Quality aggregators: business directories good enough to be used as sources, after the sector
+# and local ones (at most max_quality_sources of them in step 1). The list wins over
+# generic_hosts. Edit it freely: add a host (and its country variants) to trust it.
+quality_hosts = [
+    "europages.com", "europages.it", "europages.es", "europages.de", "europages.fr",
+    "europages.nl", "europages.co.uk", "kompass.com", "clutch.co",
+]
+max_quality_sources = 2
+# Read-and-extract flow (needs the Page Reader). Worst case per zone: 1 sources call, up to
+# max_list_sources * max_extract_chunks extract calls (no web search), up to max_detail_pages
+# detail page reads (no LLM), up to max_website_batches website calls (with web search) and up
+# to max_company_calls fallback web search calls (only if the lists gave fewer than
+# fallback_below companies). Page reads: max_list_sources * max_list_pages + max_detail_pages.
+# Extraction stops early (no more chunks or sources) once max_companies cleaned companies exist.
+# Step 2: lists read per zone (the first sources) and pages read per list (first page included,
+# same-domain pagination only).
+max_list_sources = 4
+max_list_pages = 3
+# Step 2: characters of list text per extract call. A longer list is split at line boundaries
+# into chunks of this size, one extract call each, at most max_extract_chunks per source (the
+# text read per source is capped at max_extract_chunks * max_list_chars).
+max_list_chars = 40000
+max_extract_chunks = 4
+# Step 2: output budget of one extract call, and companies kept from one SOURCE (all its chunks).
+max_tokens_extract = 8000
+max_per_list = 40
+# A failed extract call is not retried. Step 3a (no LLM): companies without a website whose list
+# gave a link to their own page on the list site get that page read (at most max_detail_pages
+# reads per zone) and the website is taken from it by rule. Step 3b: the companies still without
+# a website are searched in batches of website_batch, at most max_website_batches batches (so
+# only the first website_batch * max_website_batches of them are covered; the number left out
+# is logged), each with up to max_web_searches_websites searches.
+max_detail_pages = 40
+website_batch = 10
+max_website_batches = 3
+max_web_searches_websites = 10
+# Fallback: only if the lists gave fewer companies than this (after cleaning), the web search
+# company calls of step 2 run for the sources not read (all if none was read). Unread sources
+# alone do not trigger it when enough companies were found.
+fallback_below = 5
+# Organisations are sources, never results (clusters, associations, chambers, networks...). A
+# company is dropped (counted in `dropped`) when its normalized name (no case, accents,
+# punctuation or legal form) ENDS with one of organisation_words (a whole word or phrase, so
+# "Brainport Cluster" goes, "Clustering BV" stays) or STARTS with one of
+# organisation_start_words. Limit: a plain rule cannot tell "Acme Network" the company from
+# "Dutch Network" the association, and misses names without such a word ("Brainport
+# Industries"): the prompts ask the model for the rest. Keep both lists conservative.
+organisation_words = [
+    "cluster", "association", "associazione", "asociación", "vereniging", "verband",
+    "federation", "federación", "chamber", "camera di commercio", "kamer van koophandel",
+    "network", "netwerk", "foundation", "stichting", "consortium",
+]
+organisation_start_words = [
+    "associazione", "asociación", "vereniging", "verband", "cluster", "fundación", "stichting",
+]
+
+[site]
+# Rule-based reading of one company site (no LLM): summary limits and contact discovery.
+max_summary_chars = 1500
+max_headings = 8
+# Link text or address fragments that point to contact and about pages.
+contact_keywords = [
+    "contact", "contatti", "contatto", "kontakt", "impressum", "about", "chi-siamo", "azienda",
+    "over-ons", "contact-us", "nous-contacter", "qui-sommes-nous",
+]
+# Local parts of company mailboxes that are kept; any other email is personal and dropped (GDPR).
+generic_mailboxes = [
+    "info", "contact", "contacts", "contatti", "contatto", "hello", "office", "mail", "sales",
+    "support", "hr", "jobs", "careers", "admin", "amministrazione", "pec", "segreteria",
+    "kontakt", "post", "enquiries", "general", "commerciale", "ufficio", "customerservice",
+    "service", "team", "press", "marketing", "ordini", "export", "accueil", "bonjour",
+]
+max_contacts_per_type = 3
+
+[evaluator]
+# The Evaluator agent has no tools: one cheap call per company, on the Manual and the site text
+# already read. The model must have an entry in [llm.pricing].
+model = "claude-haiku-5-5"
+# Companies evaluated per search: the evaluation multiplies the cost of a search by the number
+# of companies, so this is the only brake on it (no spending cap in dollars, constraint 14).
+# The companies beyond it stay "to_evaluate".
+max_per_search = 100
+# Evaluations run at the same time once the sites are read (one call to Claude each).
+max_parallel = 3
+# Output budget of one evaluation (a score for each criterion and a short rationale).
+max_tokens = 1500
+# Characters of the rationale (longer text is cut).
+max_rationale_chars = 700
+# Characters of each Manual or company value that enters the prompt.
+max_context_chars = 300
+
+[calibration]
+# Weights calibration from the user's feedback (a proposal the user confirms, never automatic):
+# at least this many "fit" and this many "not_fit" companies with a feedback and an evaluation.
+min_per_verdict = 3
+# How far the weights move toward what the feedback suggests, from 0 (not at all) to 1 (fully).
+step = 0.3
+
+[jobs]
+# Zones of one search searched at the same time (one Companies agent call per zone).
+max_parallel_zones = 3

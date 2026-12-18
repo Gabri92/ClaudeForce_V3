@@ -1,0 +1,8 @@
+# Runtime dependencies allowed by the contract, added as the parts that need them arrive.
+httpx
+beautifulsoup4
+anthropic
+pypdf
+fastapi
+pydantic>=2
+uvicorn

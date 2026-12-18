@@ -1,0 +1,78 @@
+{
+  "source": "Hand-written test set for the Hubs agent, with recorded fake answers (no real Claude call); real measures are done only on request or at the end of a phase.",
+  "date": "2026-12-15",
+  "manual": {
+    "ideal_client.sectors": ["software", "fintech"],
+    "ideal_client.size": "50-249",
+    "ideal_client.avoid": ["agencies"],
+    "ideal_client.roles": ["CTO"],
+    "zones.countries": ["NL", "DE"],
+    "zones.home": "Milan",
+    "zones.languages": ["en"]
+  },
+  "cases": [
+    {
+      "name": "software-nl-de",
+      "sector": "software",
+      "size": "50-249",
+      "answer": {
+        "zones": [
+          {
+            "name": "Eindhoven", "country": "nl",
+            "reason": "High-tech campus with many software companies.",
+            "sources": [
+              {"url": "https://www.brainport.example/software", "title": "Brainport software"},
+              {"url": "https://www.linkedin.com/company/brainport", "title": "Brainport on LinkedIn"}
+            ],
+            "estimated_companies": 400
+          },
+          {
+            "name": "Berlin", "country": "DE",
+            "reason": "Large startup scene.",
+            "sources": [
+              {"url": "https://www.google.com/search?q=berlin+software+hubs", "title": "search"}
+            ]
+          }
+        ]
+      },
+      "expected_zones": [["Eindhoven", "NL"]],
+      "absent_zones": [["Berlin", "DE"]],
+      "forbidden_hosts": ["linkedin.com", "google.com"]
+    },
+    {
+      "name": "fintech-de",
+      "sector": "fintech",
+      "size": "50-249",
+      "answer": {
+        "zones": [
+          {
+            "name": "Frankfurt", "country": "DE",
+            "reason": "Financial centre of Germany with a fintech cluster.",
+            "sources": [
+              {"url": "https://fintech.example/frankfurt", "title": "Frankfurt fintech"},
+              {"url": "https://fintech.example/frankfurt", "title": "duplicate"}
+            ],
+            "estimated_companies": -5
+          },
+          {
+            "name": "Munich", "country": "DE",
+            "reason": "Insurtech and fintech companies.",
+            "sources": [{"url": "https://www.bing.com/search?q=munich+fintech", "title": "bing"}]
+          }
+        ]
+      },
+      "expected_zones": [["Frankfurt", "DE"]],
+      "absent_zones": [["Munich", "DE"]],
+      "forbidden_hosts": ["bing.com"]
+    },
+    {
+      "name": "nothing-found",
+      "sector": "mining",
+      "size": "1-9",
+      "answer": {"zones": []},
+      "expected_zones": [],
+      "absent_zones": [],
+      "forbidden_hosts": []
+    }
+  ]
+}

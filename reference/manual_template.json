@@ -1,0 +1,62 @@
+{
+  "source": "Lavagna di progetto, pagina 3 «Template del Manuale»; ADR 0005",
+  "date": "15/12/2026",
+  "limits": {"text_chars": 2000, "url_chars": 2000, "value_chars": 4000, "items": 200},
+  "fields": [
+    {"path": "profile.skills", "type": "list[str]", "required": true,
+     "question": "Quali sono le tue competenze principali?"},
+    {"path": "offer.services", "type": "list[str]", "required": true,
+     "question": "Quali servizi offri ai clienti?"},
+    {"path": "ideal_client.sectors", "type": "list[str]", "required": true,
+     "question": "In quali settori si trovano i tuoi clienti ideali?"},
+    {"path": "ideal_client.size", "type": "str", "required": true,
+     "question": "Di che taglia sono le aziende che vuoi raggiungere (ad esempio 50-249 addetti)?"},
+    {"path": "zones.countries", "type": "list[str]", "required": true,
+     "question": "In quali paesi vuoi cercare clienti? Indica i codici ISO (ad esempio NL, DE)."},
+    {"path": "profile.summary", "type": "str", "required": false, "question": ""},
+    {"path": "offer.rates", "type": "str", "required": false, "question": ""},
+    {"path": "ideal_client.avoid", "type": "list[str]", "required": false, "question": ""},
+    {"path": "ideal_client.roles", "type": "list[str]", "required": false, "question": ""},
+    {"path": "zones.home", "type": "str", "required": false, "question": ""},
+    {"path": "zones.languages", "type": "list[str]", "required": false, "question": ""},
+    {"path": "known_sources.items", "type": "list[dict]", "required": false, "question": ""},
+    {"path": "criteria.weights", "type": "dict[str,int]", "required": false, "question": ""},
+    {"path": "need_signals.items", "type": "list[str]", "required": false, "question": ""},
+    {"path": "decisions.items", "type": "list[dict]", "required": false, "question": ""}
+  ],
+  "sections": {
+    "profile": {"text": "", "fields": {}, "sources": [], "unverified": []},
+    "offer": {"text": "", "fields": {}, "sources": [], "unverified": []},
+    "ideal_client": {"text": "", "fields": {}, "sources": [], "unverified": []},
+    "zones": {"text": "", "fields": {}, "sources": [], "unverified": []},
+    "known_sources": {"text": "", "fields": {}, "sources": [], "unverified": []},
+    "criteria": {
+      "text": "",
+      "fields": {
+        "weights": {"sector": 20, "size": 15, "technical_fit": 30, "need_signals": 20,
+                    "remote": 15}
+      },
+      "sources": [{"ref": "default", "on": "2026-12-15", "note": "Pesi predefiniti"}],
+      "unverified": []
+    },
+    "need_signals": {
+      "text": "",
+      "fields": {
+        "items": [
+          "L'azienda cerca sviluppatori software",
+          "L'azienda ha lanciato o sta per lanciare un nuovo prodotto",
+          "Il sito web è datato"
+        ]
+      },
+      "sources": [{"ref": "default", "on": "2026-12-15", "note": "Segnali predefiniti"}],
+      "unverified": []
+    },
+    "rules": {
+      "text": "Non inventare nulla. Un dato mancante si scrive «non verificato». Ogni affermazione ha una fonte e una data. Si salvano solo contatti pubblici delle aziende. LinkedIn non si legge mai.",
+      "fields": {},
+      "sources": [],
+      "unverified": []
+    },
+    "decisions": {"text": "", "fields": {}, "sources": [], "unverified": []}
+  }
+}

@@ -1,0 +1,44 @@
+# The options of the two search parameters (sector and size), chosen by the user in the app.
+# Editable: add, remove or rename sectors here; bands must be "a-b" or "a+", in ascending order.
+# Bands follow the LinkedIn company-size ranges; sector names are close to LinkedIn industries.
+# Last review: 16/12/2026.
+
+size_bands = ["1-10", "11-50", "51-200", "201-500", "501-1000", "1001-5000", "5001-10000", "10001+"]
+
+sectors = [
+    "Software e sviluppo software",
+    "Servizi e consulenza IT",
+    "Intelligenza artificiale e dati",
+    "Cybersicurezza",
+    "Telecomunicazioni",
+    "Automazione industriale",
+    "Meccanica e macchinari",
+    "Elettronica e semiconduttori",
+    "Dispositivi medicali",
+    "Biotecnologie e farmaceutica",
+    "Sanità e servizi sanitari",
+    "Automotive",
+    "Aerospazio e difesa",
+    "Energia e rinnovabili",
+    "Petrolio, gas e utility",
+    "Chimica e materiali",
+    "Costruzioni e ingegneria",
+    "Immobiliare e proptech",
+    "Logistica e trasporti",
+    "Commercio al dettaglio e e-commerce",
+    "Beni di consumo",
+    "Alimentare e bevande",
+    "Agricoltura e agritech",
+    "Moda e tessile",
+    "Media e intrattenimento",
+    "Servizi finanziari e fintech",
+    "Assicurazioni",
+    "Istruzione e formazione",
+    "Turismo e ospitalità",
+    "Pubblica amministrazione e no profit",
+    "Servizi professionali e consulenza aziendale",
+    "Marketing e pubblicità",
+    "Risorse umane",
+    "Stampa e packaging",
+    "Ambiente e gestione rifiuti",
+]

@@ -1,0 +1,45 @@
+{
+  "source": "Hand-written test set for the Companies agent, with recorded fake answers (no real Claude call); real measures are done only on request or at the end of a phase.",
+  "date": "2026-12-15",
+  "manual": {
+    "ideal_client.sectors": ["software"],
+    "ideal_client.size": "50-249",
+    "ideal_client.roles": ["CTO"],
+    "zones.countries": ["NL"]
+  },
+  "cases": [
+    {
+      "name": "software-eindhoven",
+      "zone": "Eindhoven",
+      "country": "NL",
+      "sector": "software",
+      "size": "50-249",
+      "answer": {
+        "companies": [
+          {"name": "Acme BV", "website": "https://www.acme.example", "city": "Eindhoven", "country": "nl",
+           "source_url": "https://brainport.example/members", "sector_hint": "embedded software", "size_hint": "50-249"},
+          {"name": "Beta Software", "website": "https://www.linkedin.com/company/beta", "city": "Veldhoven", "country": "NL",
+           "source_url": "https://brainport.example/members", "sector_hint": "software", "size_hint": "unknown"},
+          {"name": "Gamma", "website": "https://gamma.example", "city": "Eindhoven", "country": "NL",
+           "source_url": "https://www.linkedin.com/company/gamma", "sector_hint": "software", "size_hint": "10-49"},
+          {"name": "Delta", "website": "https://delta.example", "city": "Eindhoven", "country": "NL",
+           "source_url": "https://www.google.com/search?q=delta", "sector_hint": "software", "size_hint": "10-49"}
+        ]
+      },
+      "expected_companies": ["Acme BV", "Beta Software"],
+      "absent_companies": ["Gamma", "Delta"],
+      "forbidden_hosts": ["linkedin.com", "google.com"]
+    },
+    {
+      "name": "nothing-found",
+      "zone": "Kiruna",
+      "country": "SE",
+      "sector": "software",
+      "size": "50-249",
+      "answer": {"companies": []},
+      "expected_companies": [],
+      "absent_companies": [],
+      "forbidden_hosts": []
+    }
+  ]
+}

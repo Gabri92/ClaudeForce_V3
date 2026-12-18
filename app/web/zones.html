@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zone - ClaudeForce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Zone</h1>
+    <nav aria-label="Principale"><a href="manual.html">Manuale</a><a href="zones.html" aria-current="page">Zone</a><a href="ricerca.html">Ricerca</a><a href="aziende.html">Aziende</a><a href="metriche.html">Metriche</a></nav>
+  </header>
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section id="form-box">
+      <h2>Ricerca</h2>
+      <label for="sector">Settore</label>
+      <select id="sector"><option value="">Scegli un settore</option></select>
+      <fieldset id="size-box">
+        <legend>Taglia (dipendenti): una o più fasce</legend>
+        <div id="size-bands" class="bands"></div>
+        <p class="hint">Le fasce sono quelle dei profili LinkedIn.</p>
+      </fieldset>
+      <p id="form-hint" class="hint" role="status" hidden></p>
+      <button id="options-retry" type="button" hidden>Riprova</button>
+      <button id="search-go" type="button" disabled>Cerca i poli</button>
+      <p id="status" aria-live="polite"></p>
+      <p id="cost" aria-live="polite"></p>
+    </section>
+
+    <section id="zones-box" hidden>
+      <h2>Scelta delle zone</h2>
+      <div id="zones"></div>
+      <button id="confirm-go" type="button" disabled>Conferma le zone scelte</button>
+    </section>
+  </main>
+  <script src="zones.js"></script>
+</body>
+</html>

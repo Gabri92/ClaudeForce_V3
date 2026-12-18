@@ -1,0 +1,20 @@
+# Sites the Page Reader never reads (contract constraints 1 and 2).
+# Source: contract v3 of 15/12/2026 (LinkedIn, search engines); sites whose terms forbid reading
+# are added here with the date and the page of the terms. A host is blocked when it is one of
+# `domains` or a subdomain of one, or when one of its labels (without the last) is in `labels`.
+# Last review: 15/12/2026.
+
+[[group]]
+name = "linkedin"
+reason = "LinkedIn pages are never read automatically (contract constraint 2)"
+domains = ["linkedin.com", "lnkd.in", "licdn.com"]
+labels = []
+
+[[group]]
+name = "search_engines"
+reason = "Search engine pages are never read: web search goes through the Claude tool"
+domains = [
+    "bing.com", "duckduckgo.com", "yahoo.com", "baidu.com", "yandex.com", "yandex.ru",
+    "ecosia.org", "startpage.com", "qwant.com", "search.brave.com", "ask.com",
+]
+labels = ["google"]
