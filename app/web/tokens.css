@@ -1,0 +1,69 @@
+/* ClaudeForce: design tokens (names and values of the approved design, Page 4 of the design canvas).
+   Colours, type scale, spacing and radii live here; style.css only uses them. Dark theme only.
+   Inter and JetBrains Mono are used when installed, otherwise the system fonts. */
+:root {
+  color-scheme: dark;
+
+  /* Colours */
+  --bg: #0c0e12;
+  --surface: #11141a;
+  --surface-2: #151820;
+  --chip: #1a1e27;
+  --line: #232733;
+  --line-2: #2e3340;
+  --text: #e7e9ee;
+  --text-2: #d4d7de;
+  --text-3: #c4c8d2;
+  --muted: #9ba1ae;
+  --accent: #bef264;
+  --accent-text: #0c0e12;
+  --accent-strong: #bef264;
+  --accent-border: #6b8f2a;
+  --link: #bef264;
+  --link-hover: #d9f99d;
+  --warn: #fbbf24;
+  --warn-bg: #2a2310;
+  --danger: #fca5a5;
+  --danger-bg: #2b1616;
+  --danger-border: #5b2a2a;
+
+  /* Fonts */
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale (px) */
+  --fs-numero: 40px;
+  --fs-contatore: 28px;
+  --fs-titolo-pagina: 22px;
+  --fs-stato: 18px;
+  --fs-sezione: 17px;
+  --fs-titolo-pannello: 16px;
+  --fs-nome: 15px;
+  --fs-corpo: 14px;
+  --fs-etichetta: 13px;
+  --fs-piccolo: 12px;
+
+  /* Spacing */
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+
+  /* Radii */
+  --r-bar: 3px;
+  --r-tag: 4px;
+  --r-ctl: 6px;
+  --r-tile: 8px;
+  --r-panel: 10px;
+  --r-section: 12px;
+  --r-pill: 999px;
+  --r-round: 50%;
+}

@@ -1,5 +1,5 @@
 "use strict";
-// Dashboard "Search": shows the progress of the company search and sends the run commands.
+// Dashboard "Ricerca": shows the progress of the company search and sends the run commands.
 // The page has no logic of its own: the buttons follow the `can` flags of the server, and the
 // texts come from the status and the phase. Every server string goes into the page with
 // textContent only; no link is built from API data.
@@ -35,7 +35,7 @@ const ZONE_LABELS = {
   error: "error",
   selected: "to search",
 };
-// Why a site was not read, in English; an unknown reason is shown as "not read".
+// Why a site was not read, in Italian; an unknown reason is shown as "not read".
 const SKIP_LABELS = {
   blocked_by_robots: "forbidden by robots.txt",
   blocked_by_list: "in the list of forbidden sites",
@@ -218,7 +218,7 @@ function renderZones(zones) {
   for (const zone of zones) {
     const item = el("li");
     const label = Object.hasOwn(ZONE_LABELS, zone.status) ? ZONE_LABELS[zone.status] : UNKNOWN;
-    item.append(el("strong", zone.name), " ", el("span", zone.country), ": ", el("span", label));
+    item.append(el("strong", zone.name), " ", el("span", zone.country, "pill flat"), " ", el("span", label));
     list.append(item);
   }
   $("zones-box").hidden = zones.length === 0;

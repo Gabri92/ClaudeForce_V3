@@ -1,5 +1,5 @@
 "use strict";
-// Dashboard "Metrics": numbers only, read only. Every server value goes into the page with
+// Dashboard "Metriche": numbers only, read only. Every server value goes into the page with
 // textContent; the page makes no change request and has no logic beyond showing the numbers.
 
 const API = "/api";

@@ -4,58 +4,112 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manual - ClaudeForce</title>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Manual</h1>
+    <span class="brand">ClaudeForce<span>_</span></span>
     <nav aria-label="Main"><a href="manual.html" aria-current="page">Manual</a><a href="zones.html">Zones</a><a href="search.html">Search</a><a href="companies.html">Companies</a><a href="metrics.html">Metrics</a></nav>
   </header>
   <main>
+    <div class="page-head"><div><h1>Manual</h1><p class="lead" id="lead"></p></div></div>
     <div id="error" class="error" role="alert" hidden></div>
 
-    <section id="empty" hidden>
-      <p>The Manual does not exist yet.</p>
-      <button id="create" type="button">Create the Manual</button>
-    </section>
+    <!-- Before the Manual is complete: upload, reading and chat share this panel -->
+    <div id="intro-view" class="cols" hidden>
+      <div class="col">
+        <section id="upload-box" hidden>
+          <h2>Upload your profile</h2>
+          <p class="hint">One of the three is enough: PDF, web address or text.</p>
+          <div id="drop" class="drop">
+            <strong>Drag the PDF of your profile here</strong>
+            <span class="muted">or</span>
+            <button id="pick-file" class="big" type="button">Choose a PDF file</button>
+            <input id="profile-file" type="file" accept="application/pdf" aria-label="Profile PDF">
+            <span id="file-name" class="muted" role="status"></span>
+            <span class="hint">From LinkedIn: Profile → Resources → Save to PDF. The program never reads LinkedIn: it works only on the file you upload.</span>
+          </div>
+          <label for="profile-url">Or a web address (your portfolio, not LinkedIn)
+            <input id="profile-url" type="text" placeholder="https://">
+          </label>
+          <label for="profile-text">Or paste some text
+            <textarea id="profile-text" rows="4"></textarea>
+          </label>
+          <div class="actions">
+            <button id="profile-go" class="primary big" type="button">Create the Manual with AI</button>
+            <button id="upload-cancel" class="big" type="button" hidden>Cancel</button>
+            <span class="hint">The agent fills in the Manual and, if something is missing, asks you a few questions.</span>
+          </div>
+        </section>
 
-    <section id="profile-box" hidden>
-      <h2>Profile</h2>
-      <p>Upload the PDF of your profile, or give a web address (not LinkedIn), or paste some text.</p>
-      <label>PDF <input id="profile-file" type="file" accept="application/pdf"></label>
-      <label>Web address <input id="profile-url" type="url"></label>
-      <label>Text <textarea id="profile-text" rows="5"></textarea></label>
-      <button id="profile-go" type="button">Create the Manual with AI</button>
-    </section>
+        <section id="reading-box" hidden>
+          <h2>Creating the Manual</h2>
+          <p id="reading-text" aria-live="polite">The agent is reading your profile and filling in the Manual. It may take a minute…</p>
+          <div class="progress moving" aria-hidden="true"><div></div></div>
+          <ul id="reading-steps" class="steps"></ul>
+          <div class="actions"><button class="primary big" type="button" disabled>Attendere...</button></div>
+        </section>
 
-    <section id="status-box" hidden>
-      <h2>Required fields</h2>
-      <p id="status-ok" hidden>✓ All required fields are filled in.</p>
-      <ul id="missing"></ul>
-    </section>
+        <section id="chat-box" hidden>
+          <h2>Manual Agent</h2>
+          <span id="chat-count" class="hint"></span>
+          <div class="progress" aria-hidden="true"><div id="chat-bar" style="width: 0"></div></div>
+          <div id="chat" class="chat" aria-live="polite"></div>
+          <label for="answer-text">Answer
+            <textarea id="answer-text" rows="2"></textarea>
+          </label>
+          <div class="actions">
+            <button id="answer-go" class="primary big" type="button">Answer</button>
+            <button id="skip-chat" type="button">Open the Manual as it is</button>
+          </div>
+        </section>
+      </div>
 
-    <section id="question-box" hidden>
-      <h2>Question</h2>
-      <p id="question-text"></p>
-      <textarea id="answer-text" rows="3"></textarea>
-      <button id="answer-go" type="button">Answer</button>
-    </section>
+      <div class="col-side">
+        <section id="side-box">
+          <h2 id="side-title">What happens next</h2>
+          <ol id="next-steps" class="next-steps">
+            <li>The agent reads the profile and fills in the sections of the Manual.</li>
+            <li>If a required fact is missing, it asks you in the chat, one question at a time.</li>
+            <li>The sections fill up and you correct them whenever you like.</li>
+          </ol>
+          <p id="side-hint" class="hint" hidden>They fill up as the agent reads the profile and you answer.</p>
+          <div>
+            <h3 id="status-title">Sections of the Manual</h3>
+            <ul id="status-list" class="status-list"></ul>
+          </div>
+          <div class="actions"><button id="upload-again-chat" class="small" type="button" hidden>Upload a profile</button></div>
+          <p id="empty-alt" class="hint">Want to start from scratch? <a id="create-empty" href="#">Create an empty Manual</a></p>
+        </section>
+      </div>
+    </div>
 
-    <section id="proposals-box" hidden>
-      <h2>Proposals to confirm</h2>
-      <div id="proposals"></div>
-    </section>
-
-    <section id="sections-box" hidden>
-      <h2>Sections</h2>
-      <div id="sections"></div>
-    </section>
-
-    <section id="versions-box" hidden>
-      <h2>History</h2>
-      <ul id="versions"></ul>
-      <pre id="version-view" hidden></pre>
-    </section>
+    <!-- The compiled Manual -->
+    <div id="manual-view" class="manual-layout" hidden>
+      <nav id="index" class="index" aria-label="Sections of the Manual"></nav>
+      <div class="col">
+        <div id="banner" class="banner"></div>
+        <div id="sections" class="col"></div>
+      </div>
+      <aside class="col-side">
+        <section>
+          <h2>Your profile</h2>
+          <p id="profile-info"></p>
+          <div class="actions"><button id="upload-again" type="button">Upload another profile</button></div>
+        </section>
+        <section id="proposals-box" hidden>
+          <h2>Proposals to confirm</h2>
+          <p class="hint">Proposals become real only if you confirm them.</p>
+          <div id="proposals" class="col"></div>
+        </section>
+        <section id="versions-box">
+          <h2>History</h2>
+          <ul id="versions" class="history"></ul>
+          <pre id="version-view" hidden></pre>
+        </section>
+      </aside>
+    </div>
   </main>
   <script src="manual.js"></script>
 </body>

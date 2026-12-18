@@ -270,6 +270,7 @@ function show(data) {
   $("cost").textContent =
     `Cost: ${formatUsd(cost.cost_usd)} USD (${cost.calls} calls, ${cost.web_searches} web searches)`;
   renderZones(search, zones);
+  $("waiting").hidden = !currentFinding;
   if (currentFinding) schedulePoll(search.id);
   else stopPolling();
   refreshControls();
@@ -284,7 +285,7 @@ function hostOf(url) {
 }
 
 function sourceList(sources) {
-  const list = el("ul");
+  const list = el("ul", undefined, "sources");
   for (const source of sources) {
     const url = typeof source.url === "string" ? source.url : "";
     const item = el("li");
@@ -303,16 +304,20 @@ function sourceList(sources) {
 }
 
 function zoneRow(zone) {
-  const row = el("div", undefined, "field");
   const box = el("input");
   box.type = "checkbox";
   box.value = String(zone.id);
   box.checked = zone.status === "selected";
   box.addEventListener("change", refreshControls);
-  const label = el("label");
-  label.append(box, " ", el("strong", zone.name), " ", el("span", zone.country));
-  row.append(label, el("p", zone.reason), sourceList(zone.sources));
-  return row;
+  const title = el("span", undefined, "title");
+  title.append(el("strong", zone.name), " ", el("span", zone.country, "pill flat"));
+  const body = el("span", undefined, "body");
+  const sources = el("span", undefined, "sources-line");
+  sources.append("Fonti: ", sourceList(zone.sources));
+  body.append(title, el("span", zone.reason, "reason"), sources);
+  const label = el("label", undefined, "zone-card");
+  label.append(box, body);
+  return label;
 }
 
 function renderZones(search, zones) {

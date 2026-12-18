@@ -1,5 +1,5 @@
 "use strict";
-// Dashboard "Companies": the companies by band and the card of one company, read only. The page
+// Dashboard "Aziende": the companies by band and the card of one company, read only. The page
 // has no logic of its own: the server decides what each list holds and its order. Every server
 // string goes into the page with textContent only; a link is made only from an http(s) address.
 
@@ -225,7 +225,7 @@ function renderList(companies, truncated) {
     open.type = "button";
     open.addEventListener("click", () => openCard(company.id));
     const place = [company.city, company.country].filter((x) => typeof x === "string" && x);
-    item.append(open, ` — ${place.join(", ")} — ${scoreText(company)}`);
+    item.append(open, el("span", `${place.join(", ")} — ${scoreText(company)}`, "meta"));
     list.append(item);
   }
   $("list-note").textContent = TEXT.cut;
@@ -252,6 +252,19 @@ async function openList(view) {
   }
 }
 
+// One criterion as a labelled bar (the value is 0-100; anything else draws an empty bar).
+function criterionBar(item) {
+  const value = Number(item.value);
+  const width = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
+  const row = el("div", undefined, "bar-row");
+  const fill = el("span");
+  fill.setAttribute("style", `width: ${width}%`);
+  const bar = el("span", undefined, "bar");
+  bar.append(fill);
+  row.append(el("span", String(item.name), "bar-name"), bar, el("span", String(item.value), "bar-value"));
+  return row;
+}
+
 function renderCard(company) {
   $("card-title").textContent = company.name;
   $("card-status").textContent = `Status: ${label(STATUS_LABELS, company.status)}`;
@@ -265,10 +278,16 @@ function renderCard(company) {
     ? `Score: ${evaluation.score}/100 — band ${label(BAND_LABELS, evaluation.band)}`
     : TEXT.notEvaluated;
   $("card-rationale").textContent = evaluation ? evaluation.rationale : "";
+  const tile = $("card-tile");
+  tile.hidden = !evaluation;
+  if (evaluation) {
+    $("card-tile-score").textContent = String(evaluation.score);
+    $("card-tile-band").textContent = `/100 ${label(BAND_LABELS, evaluation.band)}`.toUpperCase();
+  }
   const criteria = $("card-criteria");
   criteria.replaceChildren();
   for (const item of evaluation && Array.isArray(evaluation.criteria) ? evaluation.criteria : []) {
-    criteria.append(el("li", `${item.name}: ${item.value}`));
+    criteria.append(criterionBar(item));
   }
   $("card-meta").textContent = evaluation
     ? `Evaluated on ${String(evaluation.created_at).slice(0, 10)} with ${evaluation.model}`

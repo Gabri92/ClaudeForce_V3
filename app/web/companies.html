@@ -4,39 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Companies - ClaudeForce</title>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Companies</h1>
+    <span class="brand">ClaudeForce<span>_</span></span>
     <nav aria-label="Main"><a href="manual.html">Manual</a><a href="zones.html">Zones</a><a href="search.html">Search</a><a href="companies.html" aria-current="page">Companies</a><a href="metrics.html">Metrics</a></nav>
   </header>
   <main class="split">
+    <div class="page-head"><div><h1>Companies</h1><p class="lead" id="lead">Companies by band; none is ever deleted.</p></div></div>
     <div id="error" class="error" role="alert" hidden></div>
-
     <section id="evaluate-box" hidden>
       <h2>Evaluation</h2>
       <p id="evaluate-status" aria-live="polite"></p>
-      <button id="evaluate-go" type="button">Evaluate the companies still to evaluate</button>
-      <button id="evaluate-stop" type="button">Stop</button>
+      <div class="actions">
+        <button id="evaluate-go" class="primary" type="button">Evaluate the companies still to evaluate</button>
+        <button id="evaluate-stop" type="button">Stop</button>
+      </div>
     </section>
 
     <section id="list-box">
       <div id="tabs" class="tabs" role="group" aria-label="Lists"></div>
-      <button id="reload-go" type="button">Refresh</button>
+      <div class="actions"><button id="reload-go" class="small" type="button">Refresh</button></div>
       <p id="list-note" class="hint" role="status" hidden></p>
       <ul id="companies"></ul>
     </section>
 
     <section id="card-box" hidden>
-      <h2 id="card-title"></h2>
-      <p id="card-status"></p>
-      <p id="card-place"></p>
-      <p id="card-website"></p>
+      <div class="card-head">
+        <div>
+          <h2 id="card-title"></h2>
+          <p id="card-status"></p>
+          <p id="card-place" class="muted"></p>
+          <p id="card-website"></p>
+        </div>
+        <div id="card-tile" class="score-tile" hidden><span class="num-big" id="card-tile-score"></span><span class="sub" id="card-tile-band"></span></div>
+      </div>
       <h3>Evaluation</h3>
       <p id="card-score"></p>
       <p id="card-rationale"></p>
-      <ul id="card-criteria"></ul>
+      <div id="card-criteria" class="bars"></div>
       <p id="card-meta" class="hint"></p>
       <h3>Contacts</h3>
       <ul id="card-contacts"></ul>
@@ -47,10 +55,13 @@
       <div id="card-actions"></div>
       <h3>Feedback</h3>
       <p class="hint">Your opinion of the company: it is used to review the criteria weights.</p>
-      <label for="feedback-reason">Reason (optional)</label>
-      <input id="feedback-reason" type="text" maxlength="500">
-      <button id="feedback-fit" type="button">Fit</button>
-      <button id="feedback-not-fit" type="button">Not a fit</button>
+      <label for="feedback-reason">Motivo (facoltativo)
+        <input id="feedback-reason" type="text" maxlength="500" placeholder="Why it fits or not">
+      </label>
+      <div class="actions">
+        <button id="feedback-fit" type="button">Fit</button>
+        <button id="feedback-not-fit" type="button">Not a fit</button>
+      </div>
       <ul id="card-feedback"></ul>
       <h3>History</h3>
       <ul id="card-history"></ul>
